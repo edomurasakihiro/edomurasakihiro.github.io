@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:,">
-<title>学習の進度確認票 ― 文法ラボ・読解ラボ</title>
+<title>学習の進度確認票 ― 文法ラボ・読解ラボ・AFN・マイテーマ英会話</title>
 <style>
   body{font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;color:#222;margin:0;background:#f8fafc}
   .wrap{max-width:860px;margin:0 auto;padding:16px}
@@ -15,6 +15,13 @@
   th,td{border:1px solid #cbd5e1;padding:6px 6px;text-align:center;font-size:.95em}
   th{background:#eef2f7;color:#1d3557}
   td.unit{text-align:left;font-weight:bold;color:#1d3557;white-space:nowrap}
+  #afnTable td.unit{white-space:normal}
+  @media (max-width:600px){
+    th,td{padding:5px 3px;font-size:.86em}
+    td.unit{white-space:normal}
+    td.date{white-space:normal}
+    td.cell{min-width:1.6em}
+  }
   td.cell{cursor:pointer;min-width:2.2em;font-size:1.1em}
   td.date{font-size:.82em;color:#475569;white-space:nowrap}
   textarea{width:100%;box-sizing:border-box;font-size:.95em;padding:8px;border:1px solid #94a3b8;border-radius:8px}
@@ -27,8 +34,8 @@
 </head>
 <body>
 <div class="wrap">
-<h1>📊 学習の進度確認票 ― 文法ラボ・読解ラボ</h1>
-<p>どこまで勉強したか、1枚で見るための票だよ。評価は ◎（全部正解）・◯（7割以上）・△（4割以上）・☓（4割未満）。同じ問題をくり返し解いて、◎に変えていこう。</p>
+<h1>📊 学習の進度確認票 ― 文法ラボ・読解ラボ・AFN・マイテーマ英会話</h1>
+<p>文法ラボ・読解ラボ・AFN Listening Lab・マイテーマ英会話の進み具合を、1枚で見るための票だよ。評価は ◎（全部正解）・◯（7割以上）・△（4割以上）・☓（4割未満）。同じ問題をくり返し解いて、◎に変えていこう。</p>
 <p>🌐 この票は、開いたブラウザの中に記録が保存されるよ。いつも同じブラウザで開いてね。</p>
 
 <h2>進度コードを読み込む</h2>
@@ -46,19 +53,30 @@
 <table id="grammarTable">
 <tr><th>単元</th><th>総合の評価</th><th>最後に勉強した日</th></tr>
 </table>
-<p class="note">※ セルをタップすると、評価を手で変えることもできるよ（―→◎→◯→△→☓の順に変わる）。文法ラボの進度コード対応は、これからの単元から順次始まるよ。</p>
+
+<h2>🎧 AFN Listening Lab</h2>
+<table id="afnTable">
+<tr><th>単元</th><th>総合の評価</th><th>最後に勉強した日</th></tr>
+</table>
+
+<h2>🗣️ マイテーマ英会話</h2>
+<table id="mtTable">
+<tr><th>練習セッション数</th><th>完了テーマ数</th><th>最後に勉強した日</th></tr>
+</table>
+<p class="note">※ セルをタップすると、評価を手で変えることもできるよ（―→◎→◯→△→☓の順に変わる）。マイテーマ英会話の数値は、進度コードで読み込むだけだよ。文法ラボの進度コード対応は、これからの単元から順次始まるよ。</p>
 <p><button class="sub" onclick="clearAll()">記録を全部消す</button></p>
 <div id="clearConfirm" style="display:none">
 <p class="msg">記録を全部消しますか？</p>
 <button onclick="doClear()">消す</button>
 <button class="sub" onclick="cancelClear()">やめる</button>
 </div>
-<footer>学習の進度確認票／ 英文法ラボ・英文読解ラボ</footer>
+<footer>学習の進度確認票／ 英文法ラボ・英文読解ラボ・AFN Listening Lab・マイテーマ英会話</footer>
 </div>
 <script>
 var KEY="lab_progress_sheet_v1";
-var READING=[["R1","世界の学校のちがい（中1）"]];
-var GRAMMAR=[["A1","be動詞の文"],["A2","be動詞の否定文と疑問文"],["A3","一般動詞の文（現在）"],["A4","一般動詞の否定文・疑問文"],["A5","名詞の複数形と代名詞"],["A6","this/that・所有の表現"],["A7","命令文と Let's"],["A8","疑問詞の文"],["A9","can の文"],["A10","現在進行形"],["A11","過去形"],["A12","過去進行形と未来の入口"],["B1","未来の表現"],["B2","義務の表現"],["B3","文をつなぐ"],["B3A","文をつなぐ① that"],["B3B","文をつなぐ② when・if"],["B4","不定詞"],["B5","動名詞"],["C1","関係代名詞（主格）"],["C3","分詞の修飾"],["G1","関係副詞"]];
+var READING=[["R1","世界の学校のちがい（中1）"],["R2","なぜ空は青い（中1）"]];
+var GRAMMAR=[["A1","be動詞の文"],["A2","be動詞の否定文と疑問文"],["A3","一般動詞の文（現在）"],["A4","一般動詞の否定文・疑問文"],["A5","名詞の複数形と代名詞"],["A6","this/that・所有の表現"],["A7","命令文と Let's"],["A8","疑問詞の文"],["A9","can の文"],["A10","現在進行形"],["A11","過去形"],["A12","過去進行形と未来の入口"],["B1","未来の表現"],["B2","義務の表現"],["B3","文をつなぐ"],["B3A","文をつなぐ① that"],["B3B","文をつなぐ② when・if"],["B4","不定詞"],["B5","動名詞"],["B6","比較"],["C1","関係代名詞（主格）"],["C2","関係代名詞（目的格）"],["C3","分詞の修飾"],["G1","関係副詞"]];
+var AFN=[["AFN1","Halloween Safety"],["AFN2","Mental Health Clinic"],["AFN3","Wenatchee Valley Goodwill Delegation"],["AFN4","Off-base Speeding"],["AFN5","Operation K.U.D.O.S."],["AFN6","Nursing Symposium"],["AFN7","Paul Skenes"],["AFN8","Yokota MRF"],["AFN9","LEAP ACE Course"],["AFN10","Stars and Stripes Print Shop"],["AFN11","Yokota Esports Tournament"],["AFN12","Teen Center Open House"],["AFN13","Camp Zama Oktoberfest"],["AFN14","Speeding in Japan"],["AFN15","Education Hour with ERAU"],["AFN16","Building C-1 Centennial"],["AFN17","Social Media OPSEC"],["AFN18","Samurai Gym 24HR"],["AFN19","USMC Birthday"],["AFN20","Credit Score"],["AFN21","Military Spouse Program (GMSC)"],["AFN22","Mini and Me Play Group"],["AFN23","Thanksgiving at Misawa"],["AFN24","Tree Lighting Ceremony"],["AFN25","Learn and Play"],["AFN26","Trust and Respect"],["AFN27","Navy and Marine Corps Medal"],["AFN28","Merry Marine Toy Drive"],["AFN29","Yokota Winter Festival"],["AFN30","Beginner Bowling"],["AFN31","Beverly Morning Exercise"],["AFN32","Saioto Ski Trip"],["AFN33","Holiday Safety at Kadena"],["AFN34","Winterfest 2027"],["AFN35","Land Forces Dialogue"],["AFN36","School Crossing Guard"],["AFN37","Happy Lights"],["AFN38","USS Frank Cable — Port Visit to Saipan"],["AFN39","USPACOM Sgt. Maj. Visit"],["AFN40","Japanese Christmas Traditions"],["AFN41","Winter Safety 2026"]];
 var MARKS=["―","◎","◯","△","☓"];
 function load(){try{return JSON.parse(localStorage.getItem(KEY)||"{}");}catch(e){return {};}}
 function save(d){try{localStorage.setItem(KEY,JSON.stringify(d));}catch(e){}}
@@ -86,6 +104,24 @@ function render(){
       +"<td class='date'>"+(e.date||"")+"</td>";
     gt.appendChild(tr);
   });
+  var at=document.getElementById("afnTable");
+  at.querySelectorAll("tr.row").forEach(function(r){r.remove();});
+  AFN.forEach(function(u){
+    var e=d[u[0]]||{};
+    var tr=document.createElement("tr");tr.className="row";
+    tr.innerHTML="<td class='unit'>"+u[0]+" "+u[1]+"</td>"
+      +cell(u[0],"all",e.all||"―")
+      +"<td class='date'>"+(e.date||"")+"</td>";
+    at.appendChild(tr);
+  });
+  var mt=d["MT"]||{};
+  var mtt=document.getElementById("mtTable");
+  mtt.querySelectorAll("tr.row").forEach(function(r){r.remove();});
+  var mtr=document.createElement("tr");mtr.className="row";
+  mtr.innerHTML="<td>"+(mt.sessions?mt.sessions:"―")+"</td>"
+    +"<td>"+(mt.themes?mt.themes:"―")+"</td>"
+    +"<td class='date'>"+(mt.date||"")+"</td>";
+  mtt.appendChild(mtr);
   document.querySelectorAll("td.cell").forEach(function(td){
     td.addEventListener("click",function(){
       var d2=load();var unit=td.getAttribute("data-unit"),sec=td.getAttribute("data-sec");
