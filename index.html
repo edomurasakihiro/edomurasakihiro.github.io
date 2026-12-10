@@ -1,0 +1,1022 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="英語ラボ学習HPは、中学1年から高校・発展まで、英語の単元を学習順に学べる江戸紫浩の学習ページです。文法ラボ・読解ラボの教材と、AFN Listening Labの日替わりレッスンを、学習記録とAIアドバイスで続けられます。" />
+<meta property="og:title" content="英語ラボ学習HP｜江戸紫浩" />
+<meta property="og:description" content="英語ラボ学習HPは、中学1年から高校・発展まで、英語の単元を学習順に学べる江戸紫浩の学習ページです。文法ラボ・読解ラボの教材と、AFN Listening Labの日替わりレッスンを、学習記録とAIアドバイスで続けられます。" />
+<meta property="og:type" content="website" />
+<link rel="icon" href="data:," />
+<title>英語ラボ学習HP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@700;900&display=swap" rel="stylesheet" />
+<style>
+button, [role="button"], select, summary, a.chip, a.ext-link { min-height: 2.75rem;}
+* { box-sizing: border-box;}
+:root{
+--bg:#f3f5f1;
+--surface:#ffffff;
+--surface2:#eaf0ea;
+--ink:#1b2a22;
+--muted:#5a6e62;
+--line:#d7e0d7;
+--brand:#0d5c40;
+--brand-dark:#084731;
+--brand-soft:#e2efe6;
+--accent:#d96c14;
+--accent-soft:#fdeedd;
+--bad:#b3352a;
+--bad-soft:#fbe9e6;
+--warn:#9a5b00;
+--warn-soft:#fdf3d7;
+--shadow:0 1px 3px rgba(20,40,30,.08),0 6px 18px rgba(20,40,30,.06);
+--radius:14px;
+}
+@media (prefers-color-scheme: dark){
+:root{
+--bg:#0f1512;
+--surface:#18211b;
+--surface2:#1f2b22;
+--ink:#e9f0ea;
+--muted:#a3b8a9;
+--line:#2d3d32;
+--brand:#43b287;
+--brand-dark:#43b287;
+--brand-soft:#1d3327;
+--accent:#f59d4b;
+--accent-soft:#3a2a16;
+--bad:#f0857c;
+--bad-soft:#3d201c;
+--warn:#ecc35c;
+--warn-soft:#38300f;
+--shadow:0 1px 3px rgba(0,0,0,.4),0 6px 18px rgba(0,0,0,.3);
+}
+}
+html{ scroll-behavior:smooth;}
+body{
+margin:0; background:var(--bg); color:var(--ink);
+font-family:"Noto Sans JP",system-ui,-apple-system,"Hiragino Kaku Gothic ProN",sans-serif;
+line-height:1.65; font-size:16px;
+}
+.wrap{ max-width:1060px; margin:0 auto; padding:0 16px 64px;}
+
+/* ---------- hero ---------- */
+header.hero{ padding:34px 0 8px;}
+.hero h1{
+font-family:"Noto Serif JP",serif; font-weight:900;
+font-size:clamp(30px,6vw,44px); margin:0 0 6px; letter-spacing:.02em;
+}
+.hero h1 .en{ color:var(--brand);}
+.hero p.lead{ margin:0; color:var(--muted); max-width:44em; font-size:15.5px;}
+.hero p.lead strong{ color:var(--ink);}
+
+/* ---------- chrome notice ---------- */
+.chrome-note{
+margin:20px 0 4px; background:var(--warn-soft); border:2px solid var(--warn);
+border-radius:var(--radius); padding:16px 18px; box-shadow:var(--shadow);
+display:flex; gap:14px; align-items:flex-start;
+}
+.chrome-note .note-badge{
+flex:none; width:34px; height:34px; border-radius:50%; background:var(--warn); color:#fff;
+display:flex; align-items:center; justify-content:center; font-weight:900; font-size:19px; line-height:1;
+}
+@media (prefers-color-scheme: dark){.chrome-note .note-badge{ color:#221a03;}}
+.chrome-note h2{ margin:0 0 2px; font-size:16.5px; font-weight:900;}
+.chrome-note p{ margin:0; font-size:15px;}
+.open-note{ flex:1 1 100%; font-size:12.5px; color:var(--warn); font-weight:700; line-height:1.5;}
+
+/* ---------- stats ---------- */
+.stats{ display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin:22px 0 6px;}
+.stat{ background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:14px 16px; box-shadow:var(--shadow);}
+.stat .num{ font-size:30px; font-weight:900; line-height:1.1; font-variant-numeric:tabular-nums;}
+.stat .num small{ font-size:15px; font-weight:700; color:var(--muted);}
+.stat .lbl{ font-size:13px; color:var(--muted); margin-top:2px;}
+.stat.accent .num{ color:var(--accent);}
+.stat.brand .num{ color:var(--brand);}
+
+/* ---------- sticky nav ---------- */
+nav.jump{
+position:sticky; top:0; z-index:20; background:var(--bg);
+padding:12px 0 10px; display:flex; flex-wrap:wrap; gap:8px;
+}
+a.chip{
+display:inline-flex; align-items:center; padding:6px 16px;
+border:1px solid var(--line); border-radius:999px; background:var(--surface);
+color:var(--ink); text-decoration:none; font-weight:700; font-size:14.5px;
+}
+a.chip:hover{ border-color:var(--brand); color:var(--brand);}
+a.chip.primary{ background:var(--brand); border-color:var(--brand); color:#fff;}
+@media (prefers-color-scheme: dark){ a.chip.primary{ color:#0d1511;}}
+
+/* ---------- recommendation ---------- */
+.reco{
+margin:14px 0 8px; background:var(--brand-soft); border:1px solid var(--line);
+border-radius:var(--radius); padding:18px 20px;
+display:flex; gap:18px; flex-wrap:wrap; align-items:flex-start;
+}
+.reco h2{ font-size:17px; margin:0 0 4px;}
+.reco .reco-main{ flex:1 1 300px;}
+.reco .reco-title{ font-size:20px; font-weight:900;}
+.reco .reco-title a{ color:var(--brand); text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:4px; text-decoration-color:var(--brand-soft);}
+.reco p{ margin:4px 0 0; color:var(--muted); font-size:14.5px;}
+.reco .reco-side{ flex:0 1 300px; background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:12px 14px;}
+.reco .reco-side h3{ margin:0 0 4px; font-size:14px; color:var(--warn);}
+.reco .reco-side p{ color:var(--ink); font-size:14.5px; margin:0;}
+
+/* ---------- grade sections ---------- */
+section.grade{ margin-top:38px;}
+.grade-head{ display:flex; flex-wrap:wrap; align-items:baseline; gap:8px 14px; margin-bottom:6px;}
+.grade-head h2{ font-family:"Noto Serif JP",serif; font-size:26px; font-weight:900; margin:0;}
+.grade-head .grade-sub{ color:var(--muted); font-size:14px; font-weight:700;}
+.grade-head .grade-count{ margin-left:auto; font-size:14px; color:var(--muted); font-variant-numeric:tabular-nums;}
+.bar{ height:8px; background:var(--surface2); border-radius:99px; overflow:hidden; margin:8px 0 16px;}
+.bar > i{ display:block; height:100%; background:var(--brand); border-radius:99px; transition:width.35s ease;}
+
+.unit{
+background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+box-shadow:var(--shadow); padding:16px 18px; margin-bottom:12px;
+display:grid; grid-template-columns:46px 1fr; gap:6px 14px;
+}
+.unit .no{
+width:42px; height:42px; border-radius:50%; background:var(--surface2); color:var(--muted);
+display:flex; align-items:center; justify-content:center; font-weight:900; font-size:17px;
+grid-row:span 2; font-variant-numeric:tabular-nums;
+}
+.unit.done .no{ background:var(--brand); color:#fff;}
+@media (prefers-color-scheme: dark){.unit.done .no{ color:#0d1511;}}
+.unit h3{ margin:0; font-size:17.5px; font-weight:900; display:flex; flex-wrap:wrap; gap:8px; align-items:center;}
+.unit h3 a.unit-link{ color:var(--brand); text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:4px; text-decoration-color:var(--brand-soft); padding:4px 0;}
+.unit h3 a.unit-link:hover{ text-decoration-color:var(--brand);}
+.btn.open{ background:var(--surface); border:2px solid var(--brand); color:var(--brand); text-decoration:none; font-weight:900;}
+.btn.open:hover{ background:var(--brand-soft);}
+.soon{ display:inline-flex; align-items:center; min-height:44px; padding:9px 16px; border:1px dashed var(--line); border-radius:10px; background:var(--surface2); color:var(--muted); font-size:14px; font-weight:700;}
+.tag{ font-size:11.5px; font-weight:700; padding:2px 9px; border-radius:99px; background:var(--surface2); color:var(--muted); letter-spacing:.03em;}
+.tag.grammar{ background:var(--brand-soft); color:var(--brand);}
+.tag.listening{ background:var(--accent-soft); color:var(--accent);}
+.unit p.desc{ margin:3px 0 0; color:var(--muted); font-size:14px;}
+.unit .meta{ font-size:12.5px; color:var(--muted);}
+
+.unit .controls{ grid-column:2; display:flex; flex-wrap:wrap; gap:10px 14px; align-items:center; margin-top:10px;}
+.checks{ font-size:19px; letter-spacing:.08em; min-height:28px; display:flex; align-items:center; gap:8px; flex-wrap:wrap;}
+.checks .cnt{ font-size:13px; font-weight:900; background:var(--brand-soft); color:var(--brand); border-radius:99px; padding:2px 10px; letter-spacing:0;}
+.checks .none{ font-size:13.5px; color:var(--muted); letter-spacing:0;}
+.btn{
+appearance:none; border:1px solid var(--line); background:var(--surface); color:var(--ink);
+border-radius:10px; padding:9px 18px; font-size:15px; font-weight:700; cursor:pointer;
+font-family:inherit; display:inline-flex; align-items:center; gap:6px; min-height:44px;
+}
+.btn:hover{ border-color:var(--brand);}
+.btn.learn{ background:var(--brand); border-color:var(--brand); color:#fff;}
+.btn.learn:hover{ background:var(--brand-dark);}
+@media (prefers-color-scheme: dark){.btn.learn{ color:#0d1511;}}
+.btn.small{ padding:6px 12px; font-size:13.5px; min-height:38px;}
+.btn:disabled{ opacity:.38; cursor:default;}
+.btn:disabled:hover{ border-color:var(--line);}
+
+.understand{ display:flex; align-items:center; gap:6px; flex-wrap:wrap;}
+.understand .u-lbl{ font-size:13px; color:var(--muted); font-weight:700; margin-right:2px;}
+.u-btn{
+appearance:none; border:1px solid var(--line); background:var(--surface); color:var(--muted);
+border-radius:99px; padding:6px 13px; font-size:13.5px; font-weight:700; cursor:pointer; font-family:inherit; min-height:38px;
+}
+.u-btn[aria-pressed="true"]{ background:var(--ink); border-color:var(--ink); color:var(--bg);}
+.u-btn.u3[aria-pressed="true"]{ background:var(--brand); border-color:var(--brand); color:#fff;}
+.u-btn.u1[aria-pressed="true"]{ background:var(--bad); border-color:var(--bad); color:#fff;}
+@media (prefers-color-scheme: dark){.u-btn.u3[aria-pressed="true"]{ color:#0d1511;}}
+.last-date{ font-size:12.5px; color:var(--muted);}
+
+/* ---------- daily ---------- */
+section.daily{ margin-top:26px;}
+.daily-box{ background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); padding:22px;}
+.daily-box h2{ font-family:"Noto Serif JP",serif; font-size:24px; margin:0 0 6px;}
+.daily-box .daily-intro{ color:var(--muted); margin:0 0 14px; font-size:14.5px; max-width:46em;}
+.daily-box .daily-intro strong{ color:var(--ink);}
+.daily-nav{ display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:14px;}
+.daily-nav input[type="date"]{
+font-family:inherit; font-size:15px; color:var(--ink); background:var(--surface);
+border:1px solid var(--line); border-radius:10px; padding:8px 10px; min-height:44px;
+}
+.daily-card{ background:var(--surface2); border-radius:12px; padding:18px;}
+.daily-card .d-date{ font-weight:900; font-size:17px; display:flex; flex-wrap:wrap; gap:8px; align-items:center;}
+.daily-card .d-done{ font-size:12.5px; font-weight:900; background:var(--brand); color:#fff; border-radius:99px; padding:2px 11px;}
+@media (prefers-color-scheme: dark){.daily-card .d-done{ color:#0d1511;}}
+.daily-card .d-no{ color:var(--accent); font-weight:900; font-size:13.5px; margin-top:10px; letter-spacing:.04em;}
+.daily-card h3{ margin:2px 0 0; font-size:19px; font-weight:900; line-height:1.45;}
+.daily-card .d-en{ color:var(--muted); font-size:14px; margin-top:2px;}
+.daily-card .d-meta{ color:var(--muted); font-size:13.5px; margin-top:8px;}
+.daily-card .d-actions{ display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-top:14px;}
+.daily-card .d-count{ font-size:13px; color:var(--muted); margin-top:12px;}
+.daily-card .d-all{ font-size:13.5px; margin-top:6px;}
+.daily-card .d-all a{ color:var(--brand); font-weight:700;}
+
+/* ---------- advice ---------- */
+section.advice{ margin-top:44px;}
+.advice-box{ background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); padding:22px;}
+.advice-box h2{ font-family:"Noto Serif JP",serif; font-size:24px; margin:0 0 6px;}
+.advice-box > p{ color:var(--muted); margin:0 0 16px; font-size:14.5px; max-width:46em;}
+.btn.advice-btn{ background:var(--accent); border-color:var(--accent); color:#fff; font-size:16.5px; padding:12px 26px; min-height:52px;}
+.btn.advice-btn:hover{ filter:brightness(1.07);}
+@media (prefers-color-scheme: dark){.btn.advice-btn{ color:#221503;}}
+.advice-actions{ display:flex; flex-wrap:wrap; gap:10px; align-items:center;}
+.advice-out{ margin-top:20px;}
+.advice-out:empty{ display:none;}
+.adv-head{ display:flex; flex-wrap:wrap; gap:8px; align-items:baseline; border-bottom:2px solid var(--line); padding-bottom:8px; margin-bottom:6px;}
+.adv-head .adv-no{ font-weight:900; font-size:18px;}
+.adv-head .adv-date{ color:var(--muted); font-size:13.5px;}
+.adv-sec{ margin-top:14px;}
+.adv-sec h3{ margin:0 0 4px; font-size:16px; display:flex; align-items:center; gap:8px;}
+.adv-sec h3 .dot{ width:10px; height:10px; border-radius:50%; flex:none;}
+.adv-sec ul{ margin:4px 0 0; padding-left:1.3em;}
+.adv-sec li{ margin:3px 0; font-size:15px;}
+.adv-sec p{ margin:4px 0 0; font-size:15px;}
+.history{ margin-top:26px;}
+.history h3{ font-size:16px; margin:0 0 8px;}
+.history details{ border:1px solid var(--line); border-radius:10px; background:var(--surface); margin-bottom:8px;}
+.history summary{ cursor:pointer; padding:10px 16px; font-weight:700; font-size:14.5px; display:flex; align-items:center; gap:10px; list-style:none;}
+.history summary::-webkit-details-marker{ display:none;}
+.history summary .h-date{ color:var(--muted); font-weight:500; font-size:13px;}
+.history summary .h-sum{ color:var(--muted); font-weight:500; font-size:13px; margin-left:auto; text-align:right;}
+.history .h-body{ padding:2px 18px 16px; border-top:1px solid var(--line);}
+.history .empty-note{ color:var(--muted); font-size:14px;}
+
+/* ---------- links ---------- */
+section.links{ margin-top:44px;}
+section.links h2{ font-family:"Noto Serif JP",serif; font-size:24px; margin:0 0 6px;}
+section.links > p{ color:var(--muted); font-size:14.5px; margin:0 0 16px;}
+.link-list{ display:grid; grid-template-columns:1fr 1fr; gap:12px;}
+a.ext-link{
+display:block; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+padding:16px 18px; text-decoration:none; color:var(--ink); box-shadow:var(--shadow);
+}
+a.ext-link:hover{ border-color:var(--brand);}
+a.ext-link .site{ font-weight:900; font-size:16.5px; display:flex; justify-content:space-between; align-items:center; gap:8px;}
+a.ext-link .site .arr{ color:var(--brand); font-weight:900;}
+a.ext-link p{ margin:4px 0 0; color:var(--muted); font-size:13.5px;}
+
+footer{ margin-top:48px; border-top:1px solid var(--line); padding-top:20px; display:flex; flex-wrap:wrap; gap:10px; align-items:center;}
+footer p{ color:var(--muted); font-size:13px; margin:0; flex:1 1 260px;}
+.toast{
+position:fixed; left:50%; bottom:22px; transform:translateX(-50%) translateY(20px);
+background:var(--ink); color:var(--bg); padding:10px 20px; border-radius:99px; font-size:14px; font-weight:700;
+opacity:0; pointer-events:none; transition:opacity.25s, transform.25s; z-index:50; max-width:92vw; text-align:center;
+}
+.toast.show{ opacity:1; transform:translateX(-50%) translateY(0);}
+
+@media (max-width:720px){
+.stats{ grid-template-columns:1fr 1fr;}
+.link-list{ grid-template-columns:1fr;}
+.unit{ grid-template-columns:38px 1fr; padding:14px;}
+.unit .no{ width:36px; height:36px; font-size:15px;}
+.unit .controls{ grid-column:1 / -1;}
+.grade-head .grade-count{ margin-left:0; width:100%;}
+.advice-box{ padding:18px 16px;}
+.daily-box{ padding:18px 16px;}
+.daily-card{ padding:14px;}
+}
+@media (prefers-reduced-motion: reduce){
+html{ scroll-behavior:auto;}
+.bar > i{ transition:none;}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+<h1>英語ラボ <span class="en">Learning Lab</span></h1>
+<p class="lead">学年別に、学習順に並んだ単元を上から順に進めるページです。<strong>単元のタイトル</strong>か<strong>「教材を開く」</strong>をタップすると、その単元の教材ページが開きます（「教材は準備中」の単元は、教材ができ次第リンクが付きます）。学習したら<strong>「学習した」</strong>を押してください。1回目は ☑、2回目は ☑☑、3回目は ☑☑☑ と、復習した回数がそのまま残ります。理解度も一緒に記録すると、<strong>全学年を通したアドバイス</strong>が受けられます。</p>
+</header>
+
+<div class="chrome-note" role="note">
+<span class="note-badge" aria-hidden="true">!</span>
+<div>
+<h2>教材が開かないときは</h2>
+<p>問題が表示されないときは、右上の「…」をタップして Google Chrome を選択するか、「アプリで開く」で Google Chrome を選択してください。</p>
+</div>
+</div>
+
+<div class="stats" aria-label="学習の集計">
+<div class="stat brand"><div class="num" id="st-units">0<small> 単元</small></div><div class="lbl">学習済みの単元</div></div>
+<div class="stat accent"><div class="num" id="st-total">0<small> 回</small></div><div class="lbl">総学習回数（延べ）</div></div>
+<div class="stat"><div class="num" id="st-under">―</div><div class="lbl">平均の理解度</div></div>
+<div class="stat"><div class="num" id="st-advice">0<small> 回</small></div><div class="lbl">受けたアドバイス</div></div>
+</div>
+
+<nav class="jump" aria-label="ページ内メニュー">
+<a class="chip" href="#g1">中学1年</a>
+<a class="chip" href="#g2">中学2年</a>
+<a class="chip" href="#g3">中学3年</a>
+<a class="chip" href="#g4">高校・発展</a>
+<a class="chip" href="#daily">世界と繋がろう</a>
+<a class="chip primary" href="#advice">AIアドバイス</a>
+<a class="chip" href="#links">NHKなどのリンク</a>
+</nav>
+
+<div class="reco" id="reco" aria-live="polite"></div>
+
+<section class="daily" id="daily">
+<div class="daily-box">
+<h2>世界と繋がろう ― 今日のAFNレッスン</h2>
+<p class="daily-intro">AFN Listening Lab のレッスンが、<strong>日付ごとに1つずつ</strong>決まっています。開いたその日のレッスンが表示されるので、毎日ちがう英語に出会えます。過去の日付にもさかのぼって、その日のレッスンを見直せます。聞き終わったら、その日の分を「学習した」と記録してください。</p>
+<div class="daily-nav">
+<button class="btn small" id="daily-prev" type="button">← 前の日</button>
+<input type="date" id="daily-date" aria-label="日付を選ぶ" />
+<button class="btn small" id="daily-next" type="button">次の日 →</button>
+<button class="btn small" id="daily-today" type="button">今日に戻る</button>
+</div>
+<div id="daily-body"></div>
+</div>
+</section>
+
+<main id="grades"></main>
+
+<section class="advice" id="advice">
+<div class="advice-box">
+<h2>AIアドバイス</h2>
+<p>ボタンを押すと、これまでに記録した全学年・全単元の記録をもとに、<strong>学習内容・理解度・弱点・進歩した点・次の一歩</strong>をまとめます。他学年の単元を先に学習した場合も、その分を含めて総合的に判断します。アドバイスは下の「これまでのアドバイス」に蓄積されていきます。</p>
+<div class="advice-actions">
+<button class="btn advice-btn" id="btn-advice" type="button">アドバイスを受ける</button>
+<button class="btn" id="btn-copy" type="button">最新アドバイスをコピー</button>
+</div>
+<div class="advice-out" id="advice-out"></div>
+<div class="history">
+<h3>これまでのアドバイス（蓄積）</h3>
+<div id="history-list"><p class="empty-note">まだアドバイスを受けていません。単元を学習してから「アドバイスを受ける」を押してください。</p></div>
+</div>
+</div>
+</section>
+
+<section class="links" id="links">
+<h2>NHKなどの学習リンク</h2>
+<p>ラボの学習と合わせて使える、公式の無料学習サイトです。NHK高校講座は、講座トップではなく<strong>回ごと（第〇〇回）の動画へ進める学習記録ページ</strong>から入るのがおすすめです。全回の動画リンクと学習記録が付いています。</p>
+<div class="link-list">
+<a class="ext-link" href="https://www.nhk.or.jp/gogaku/" target="_blank" rel="noopener">
+<span class="site">NHKゴガク <span class="arr">→</span></span>
+<p>ラジオ英会話・中学生の基礎英語など、NHK英語講座の公式ポータル。放送に合わせて毎日少しずつ聞けます。</p>
+</a>
+<a class="ext-link" href="https://edu.web.nhk/kokokoza/" target="_blank" rel="noopener">
+<span class="site">NHK高校講座 英語 <span class="arr">→</span></span>
+<p>高校英語の文法・コミュニケーション英語を動画とテキストで学べる公式サイト（NHKエデュケーショナル）。中3の先取りにも。</p>
+</a>
+<a class="ext-link" href="https://muse.ai/s/nhkbesitukuying-yu-xue-xi-ji-lu-xux06xqxncf1xt98/rEaaOtBGDEHqVTFH5Tr1q98rlBOR_k6fCjBSzpT03L4" target="_blank" rel="noopener">
+<span class="site">NHK高校講座「ベーシック英語」学習記録ページ <span class="arr">→</span></span>
+<p>全40回の動画リンク（第〇〇回ごと）と学習記録が付いたページです。最新の回ではなく、学びたい回を選んで進められます。中学の復習・先取りに。</p>
+</a>
+<a class="ext-link" href="https://muse.ai/s/nhkying-yu-komiyunikesiyoni-xue-xi-ji-dxh6xqxnbx00xrld/s9wJaH_G1cl9zTgA5_MZOhrP4HSkmLxV7L0azP2kNck" target="_blank" rel="noopener">
+<span class="site">NHK高校講座「英語コミュニケーションⅠ」学習記録ページ <span class="arr">→</span></span>
+<p>全回の動画リンク（第〇〇回ごと）と学習記録が付いたページです。回を選んで、見た回の記録を残しながら進められます。</p>
+</a>
+<a class="ext-link" href="https://muse.ai/s/nhkying-yu-komiyunikesiyonii-xue-xi-ji-zx06xqxnbxu39x0xd/7UROWzD5qgZlA54df3id77sRSnDLqIREcOfn_8I24XY" target="_blank" rel="noopener">
+<span class="site">NHK高校講座「英語コミュニケーションⅡ」学習記録ページ <span class="arr">→</span></span>
+<p>全回の動画リンク（第〇〇回ごと）と学習記録が付いたページです。Ⅰの続きとして、回ごとに選んで学習できます。</p>
+</a>
+<a class="ext-link" href="https://www3.nhk.or.jp/news/easy/" target="_blank" rel="noopener">
+<span class="site">NHK NEWS WEB EASY <span class="arr">→</span></span>
+<p>やさしい日本語のニュース。英語学習のウォーミングアップや、時事テーマの確認に使えます。</p>
+</a>
+<a class="ext-link" href="https://www.bbc.co.uk/learningenglish" target="_blank" rel="noopener">
+<span class="site">BBC Learning English <span class="arr">→</span></span>
+<p>英国BBCの公式英語学習サイト。6 Minute English など、短い音声とスクリプトがそろっています。</p>
+</a>
+<a class="ext-link" href="https://learningenglish.voanews.com/" target="_blank" rel="noopener">
+<span class="site">VOA Learning English <span class="arr">→</span></span>
+<p>ゆっくりした速度のニュース英語。AFNリスニングの前のステップとして聞き取りやすい教材です。</p>
+</a>
+<a class="ext-link" href="https://americanenglish.state.gov/" target="_blank" rel="noopener">
+<span class="site">American English（米国国務省） <span class="arr">→</span></span>
+<p>米国国務省の公式英語学習サイト。会話教材 Everyday Conversations などの素材があります。</p>
+</a>
+<a class="ext-link" href="https://note.com/edomurasakihiro" target="_blank" rel="noopener">
+<span class="site">江戸紫浩の note <span class="arr">→</span></span>
+<p>文法ラボ・AFN Listening Lab・曲で学ぶ英語の記事はこちらに公開しています。単元の解説と合わせて読めます。</p>
+</a>
+<a class="ext-link" href="https://muse.ai/s/chi-tiip-mitemalian-xi-shi-xing-ban-xtxr6xyxq9w2uvz/J_ONoEik-c2dIDAZyYjcugzIciJ_dnXhW9HltbWuUGE" target="_blank" rel="noopener">
+<span class="site">マイテーマ英会話 <span class="arr">→</span></span>
+<p>自分のテーマで英語を話す練習ができるシステムです。</p>
+</a>
+</div>
+</section>
+
+<section class="links" id="songs">
+<h2>曲で学ぶ英語</h2>
+<p>歌を題材に英語を学ぶ、noteの連載記事です。同じ記事を日本語版・英語版・ベトナム語版で読めます。</p>
+<div class="link-list">
+<a class="ext-link" href="https://note.com/edomurasakihiro/n/nf81cd1119b11" target="_blank" rel="noopener">
+<span class="site">J-POPを世界へ 01「上を向いて歩こう」坂本九 ― 日本語版 <span class="arr">→</span></span>
+<p>坂本九「上を向いて歩こう」で英語を学ぶ記事の日本語版です。</p>
+</a>
+<a class="ext-link" href="https://note.com/edomurasakihiro/n/nb485b7ba0134" target="_blank" rel="noopener">
+<span class="site">J-POPを世界へ 01「上を向いて歩こう」坂本九 ― 英語版 <span class="arr">→</span></span>
+<p>同じ記事の英語版（English version）です。英語で読みながら学べます。</p>
+</a>
+<a class="ext-link" href="https://note.com/edomurasakihiro/n/n225b7c62b529" target="_blank" rel="noopener">
+<span class="site">J-POPを世界へ 01「上を向いて歩こう」坂本九 ― ベトナム語版 <span class="arr">→</span></span>
+<p>同じ記事のベトナム語版（Phiên bản tiếng Việt）です。</p>
+</a>
+</div>
+</section>
+
+<footer>
+<p>学習記録（学習回数・理解度・アドバイス履歴）は、このブラウザに自動保存されます。ページを閉じても、次に開いたときに前回の状態からそのまま再開できます。記録ファイルのダウンロードは、予備の書き出しとしてお使いください。</p>
+<button class="btn" id="btn-download" type="button">学習記録をダウンロード</button>
+</footer>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* ================= データ：学年別・学習順の単元 ================= */
+var GRADES = [
+{ id:"g1", label:"中学1年", sub:"基礎編 ― 文の土台を作る"},
+{ id:"g2", label:"中学2年", sub:"発展編 ― 表現を広げる（文法ラボB編）"},
+{ id:"g3", label:"中学3年", sub:"完成編 ― 読む・聞く・書くを統合する"},
+{ id:"g4", label:"高校・発展", sub:"実践編 ― ニュース英語とアウトプット"}
+];
+var UNITS = [
+/* 中学1年 */
+{ g:"g1", t:"be動詞（am / are / is）", url:"https://drive.google.com/file/d/1zjUyvRTDGEQJd2DXnJnIpq6sjLsUoYdT/view?usp=drivesdk", cat:"文法", min:15, d:"「〜です・〜にいる」の文。主語によって形が変わることを押さえます。"},
+{ g:"g1", t:"一般動詞と3人称単数", url:"https://drive.google.com/file/d/1bKpcQ9hqtn0Nc8XZnTI8pAH_rnB5hI5i/view?usp=drivesdk", cat:"文法", min:15, d:"play / like などの動詞の文。主語が3人称単数のときの -s が最初の山場です。"},
+{ g:"g1", t:"代名詞と所有格", url:"https://drive.google.com/file/d/1UGKXT2X5cXcCET129UsCqXcqQiXJ9cw9/view?usp=drivesdk", cat:"文法", min:15, d:"I / my / me / mine の使い分け。表で整理してから文で練習します。"},
+{ g:"g1", t:"疑問文・否定文の作り方", url:"https://drive.google.com/file/d/1o7tmBVo0DdHtXlR-gYEFqD5gsDtkk0QH/view?usp=drivesdk", cat:"文法", min:15, d:"Do you 〜? / Are you 〜? の作り分け。聞き返しのパターンを身につけます。"},
+{ g:"g1", t:"現在進行形", url:"https://muse.ai/s/ying-wen-fa-raboa10-xian-zai-978f0bc1-qxl6xwxml3xexoxdq/dvOL_V2ZlP4qwH3QCntafLFny3NUDRqxZaYjut_IbGw", cat:"文法", min:15, d:"be動詞＋〜ing で「今〜している」。写真描写で使うと定着します。"},
+{ g:"g1", t:"助動詞 can", url:"https://drive.google.com/file/d/1qw_mbkdqdbYWc-IS4ieqUFljbyTXLhwI/view?usp=drivesdk", cat:"文法", min:10, d:"「できる・していい」の can。can の後ろは必ず動詞の原形です。"},
+{ g:"g1", t:"過去形（規則・不規則）", url:"https://drive.google.com/file/d/1NmpUyuso6fJClzZKM6HuYgvGVpAWVZMY/view?usp=drivesdk", cat:"文法", min:20, d:"昨日のことを話す形。不規則動詞は頻出のものから少しずつ覚えます。"},
+{ g:"g1", t:"読解入門：日記とメールを読む", cat:"読解", min:20, d:"短い日記・メール文を、主語と動詞を意識しながら読む練習です。読解ラボの教材 R1「世界の学校」と R2「なぜ空は青い」を開いて読めます。", links:[
+{ t:"R1「世界の学校」", url:"https://drive.google.com/file/d/144QTHP_LpVy9VO2u_-GCGFxj49z1qtU8/view?usp=sharing"},
+{ t:"R2「なぜ空は青い」", url:"https://drive.google.com/file/d/1hH2195GKSMYzir1z7bPh43TYRcz7GF7P/view?usp=sharing"}
+]},
+{ g:"g1", t:"リスニング入門：あいさつと自己紹介", url:"https://muse.ai/s/nhkbesitukuying-yu-xue-xi-ji-lu-xux06xqxncf1xt98/rEaaOtBGDEHqVTFH5Tr1q98rlBOR_k6fCjBSzpT03L4", cat:"リスニング", min:15, d:"NHK高校講座「ベーシック英語」の学習記録ページから、第1回など最初の回を選んで聞きます。全回の動画リンク（第〇〇回ごと）と学習記録が付いたページです。"},
+{ g:"g1", t:"会話：自己紹介と好きなこと", url:"https://muse.ai/s/ying-hui-hua-lian-xi-sisutemu-axr6xkoxtluaxty/pE0YlQ05f-GLMZPmGmiyJwm0Fz5kQSx4_p2X5x0Pyzg", cat:"会話", min:15, d:"最初の一言→小さな詳細→相手の反応、の順で話すアウトプット練習です。"},
+/* 中学2年 */
+{ g:"g2", t:"過去進行形", url:"https://drive.google.com/file/d/1ScOHDzlfDfW_EHT6BGTY4T9a5nv28AVL/view?usp=drivesdk", cat:"文法", min:15, d:"「そのとき〜していた」。過去形との違いを場面で区別します。"},
+{ g:"g2", t:"未来表現（will / be going to）", url:"https://muse.ai/s/ying-wen-fa-rabo-b1-wei-lai-97fd8367-ik6xw27xqb6qk/V2KJYuG9MLsdHPkyHkQ6-HP_SS-qUvt2AZOZBU6uTPg", cat:"文法", min:15, d:"予定の be going to と、その場で決めた will の使い分け。"},
+{ g:"g2", t:"接続詞 when / if / because / that（B3）", url:"https://drive.google.com/file/d/1HQ1orYDY9XUeKeJZJSfgcPfUwpB58Mz4/view?usp=drivesdk", cat:"文法", min:20, d:"「I think that 〜」系と「when / if 〜」系に分けて整理する文法ラボB3の内容です。"},
+{ g:"g2", t:"不定詞（B4）", url:"https://muse.ai/s/ying-wen-fa-rabo-b4-bu-ding-ci-xgw6xvgxxxh6xrq8/HROaqy3NEYVX0RzGf-Vkpjtn03QfwOYc9BT53a9qpSY", cat:"文法", min:20, d:"to＋原形の3用法（名詞・形容詞・副詞）。文法ラボB4の単元です。"},
+{ g:"g2", t:"動名詞", url:"https://muse.ai/s/ying-wen-fa-rabo-b5-dong-ming-ci-yv6xvgxyj0yx0i/w5jkudnaB8DOw3zvHSSTAgeXgoVWzLuJq60c_-M2H8g", cat:"文法", min:15, d:"〜ing を名詞として使う形。不定詞との意味の違いも確認します。"},
+{ g:"g2", t:"助動詞 must / have to", url:"https://drive.google.com/file/d/1Kh5HJHOwXw8tujLNMFUSHNyAaaRJmx20/view?usp=drivesdk", cat:"文法", min:15, d:"義務の表現。mustn't（禁止）と don't have to（不要）の違いが要点です。"},
+{ g:"g2", t:"比較（B6）", url:"https://drive.google.com/file/d/1dtGhOTxF4vf4mMHJo2fEODFvKkpdxvy2/view?usp=drivesdk", cat:"文法", min:20, d:"-er / more 〜、最上級、as 〜 as。文法ラボB6の単元です。"},
+{ g:"g2", t:"受動態（B7）", cat:"文法", min:20, d:"be動詞＋過去分詞。「〜される」の文と、by の省略まで扱います。"},
+{ g:"g2", t:"前置詞（B13）", cat:"文法", min:15, d:"時・場所・移動の前置詞をイメージで整理する文法ラボB編の単元です。"},
+{ g:"g2", t:"読解：物語文と説明文", cat:"読解", min:25, d:"段落ごとの要点をつかみ、指示語の指す内容を確認しながら読みます。"},
+{ g:"g2", t:"リスニング：AFNニュース入門", url:"https://drive.google.com/file/d/1jljDf0lzu8fhDI3vcbxyYbk2qAZL2fby/view", cat:"リスニング", min:20, d:"AFNの短いニュース音声で、誰が・何をした、を聞き取る練習です。"},
+{ g:"g2", t:"会話：道案内と買い物", cat:"会話", min:15, d:"場面ごとの決まり文句を、自分の言葉に置き換えて話します。"},
+/* 中学3年 */
+{ g:"g3", t:"現在完了（経験・完了・継続）", cat:"文法", min:25, d:"have＋過去分詞。過去形との違いを時間のイメージでつかみます。"},
+{ g:"g3", t:"現在完了進行形", cat:"文法", min:15, d:"「ずっと〜し続けている」。継続の現在完了との違いを整理します。"},
+{ g:"g3", t:"関係代名詞 who / which / that", url:"https://muse.ai/s/ying-wen-fa-rabo-c1-guan-xi-5b5f5d51-xqxr6xwxslvx01ea/UtrnNwiJniYfXkru4OPt9tEMf0AeCJddolTmXBtemIg", cat:"文法", min:25, d:"名詞を後ろから説明する形。2文を1文にまとめる練習が中心です。"},
+{ id:"u39", g:"g3", t:"関係代名詞（目的格）", url:"https://muse.ai/s/ying-wen-fa-rabo-c2-guan-xi-ca7ec994-xce6xxxrtxshxmxy0/n6Pd1PBfacSzZchafbqP9H37KaGARBgnbTxE0E57qqA", cat:"文法", min:20, d:"C1（主格）の続き。「〜を」の代わりをする形と、消える関係代名詞（接触節）を扱います。"},
+{ id:"u26", g:"g3", t:"分詞の形容詞用法", url:"https://muse.ai/s/ying-wen-fa-rabo-c3-tesutoban-oxj6xphfxzxaxjxuq/B2dgnfBOPOUIle_w0yEIYgAYDDExvmlnpXOG73kXSm8", cat:"文法", min:20, d:"現在分詞・過去分詞で名詞を説明する形。関係代名詞への橋渡しです。"},
+{ id:"u27", g:"g3", t:"間接疑問と付加疑問", cat:"文法", min:15, d:"I don't know where 〜. の語順と、〜, isn't it? の確認の言い方。"},
+{ id:"u28", g:"g3", t:"仮定法の入口（C7）", cat:"文法", min:25, d:"I wish 〜 / If I could 〜。事実と違う願いを表す、関先生の順序に沿った導入です。"},
+{ id:"u29", g:"g3", t:"長文読解：意見文と要約", cat:"読解", min:30, d:"筆者の意見と根拠を分け、要約文を作るところまで行う読解です。"},
+{ id:"u30", g:"g3", t:"リスニング：AFNニュース実践", url:"https://drive.google.com/file/d/1q8CnYxZgdssveKDmTBXPW_jEGzw6tv9i/view", cat:"リスニング", min:25, d:"60秒ニュースで内容理解→ディクテーション→表現確認の6パート練習です。"},
+{ id:"u31", g:"g3", t:"英作文：意見を書く", cat:"会話", min:25, d:"意見→理由→例→まとめの型で、80語程度の意見文を書きます。"},
+/* 高校・発展 */
+{ id:"u32", g:"g4", t:"仮定法の発展", cat:"文法", min:25, d:"仮定法過去完了と、if の省略・倒置など、高校範囲の発展事項です。"},
+{ id:"u33", g:"g4", t:"時制の一致と話法", cat:"文法", min:25, d:"伝える文（間接話法）での時制のずれ方を体系的に整理します。"},
+{ id:"u34", g:"g4", t:"関係詞の発展", url:"https://drive.google.com/file/d/1evJzT-pDrkCPmqaxcOTFYP6sfTsZ5w01/view?usp=drivesdk", cat:"文法", min:25, d:"関係副詞 where / when、前置詞＋関係代名詞、非制限用法まで。"},
+{ id:"u35", g:"g4", t:"ニュース英語読解", cat:"読解", min:30, d:"見出しの省略表現と、5W1Hを押さえる速読の型を練習します。"},
+{ id:"u36", g:"g4", t:"AFN Listening Lab 実践編", url:"https://note.com/edomurasakihiro/n/n7a49ad14ba70", cat:"リスニング", min:30, d:"第36課までのAFN教材を使い、弱形・リンキングなど発音のポイントも確認します。"},
+{ id:"u37", g:"g4", t:"スピーキング：曲で学ぶ英語 Piano Man", url:"https://muse.ai/s/ying-hui-hua-lian-xi-sisutemu-axr6xkoxtluaxty/pE0YlQ05f-GLMZPmGmiyJwm0Fz5kQSx4_p2X5x0Pyzg", cat:"会話", min:20, d:"テーマ05「Piano Man」。最初の一言から始め、詳細を少しずつ足していく話し方の練習です。"},
+{ id:"u38", g:"g4", t:"ディスカッションとプレゼン", cat:"会話", min:30, d:"賛成・反対の根拠を述べ、相手の意見を受けて返す応用練習です。"}
+];
+UNITS.forEach(function(u, i){ if(!u.id) u.id = "u" + (i + 1); u.order = i + 1;});
+
+/* ================= 世界と繋がろう：日替わりレッスンのデータ =================
+   AFN Listening Lab 全41回（学習記録ページのデータと同一）。
+   日付 → レッスン の対応は DAILY_BASE（第1回の公開日）からの日数で固定され、
+   過去の日付を開いても、その日のレッスンは常に同じになります。 */
+var DAILY_LESSONS = [
+{ no:1, t:"Misawa Radio Report - Halloween Safety", en:"Misawa Radio Report - Halloween Safety", note:"https://note.com/edomurasakihiro/n/n6c1e9db79e9c", drive:"", level:"", pron:""},
+{ no:2, t:"Misawa Radio Report - Mental Health Clinic", en:"Misawa Radio Report - Mental Health Clinic", note:"https://note.com/edomurasakihiro/n/n647c1b1f595c", drive:"", level:"", pron:""},
+{ no:3, t:"Misawa Radio Report - Wenatchee Valley Goodwill Delegation", en:"Misawa Radio Report - Wenatchee Valley Goodwill Delegation", note:"https://note.com/edomurasakihiro/n/n114a08d21f76", drive:"1rphknEhMmFjIHw7xHKOgPu9SHqKvQxFF", level:"", pron:""},
+{ no:4, t:"米軍横田基地のラジオで英語を学ぶ④ 基地の外のスピード違反とその手続き", en:"High Noon - Off-base Speeding", note:"https://note.com/edomurasakihiro/n/n065a277e677e", drive:"1MEVRc_5E70lAvjLz5zTrbxYFr5roeUVG", level:"中学3年〜高校生程度", pron:"弱形（to の弱形）"},
+{ no:5, t:"米軍横田基地のラジオで英語を学ぶ⑤ 子どもたちが体験する「派遣」の仕組み", en:"High Noon - Operation K.U.D.O.S.", note:"https://note.com/edomurasakihiro/n/nd39d406ba9b6", drive:"1A3mII8Nh2Pr5WANiOgbxw90MwF4Uh5UY", level:"中学3年〜高校生程度", pron:"連結（リエゾン、step into → ステッピントゥ）"},
+{ no:6, t:"米軍横田基地のラジオで英語を学ぶ⑥ 日米の看護師がつながるシンポジウム", en:"Nursing Symposium - AFN Tokyo News Report", note:"https://note.com/edomurasakihiro/n/nc2d3d9696316", drive:"1f0y9CbdUhItms3DEjOqcm1Nj8W056Ufx", level:"中学3年〜高校生程度", pron:"フラップT（getting）"},
+{ no:7, t:"米軍横田基地のラジオで英語を学ぶ⑦ 大リーガー・スキーンズ選手が語る空軍士官学校の日々", en:"Kanto Connection - Paul Skenes", note:"https://note.com/edomurasakihiro/n/n11521932a2f6", drive:"1YBmTPP5DpPnyyFlIsrQrU47yQvLhX8au", level:"中学3年〜高校生程度", pron:"脱落（kind of → カインダ）"},
+{ no:8, t:"米軍横田基地のラジオで英語を学ぶ⑧ 家族を支える新しい取り組み「MRF」とは", en:"Yokota MRF", note:"https://note.com/edomurasakihiro/n/nd83c7d2d3c8d", drive:"1s54ytKk79Twb5AnEiNYW41Wh_m__o4sJ", level:"中学3年〜高校生程度", pron:"語尾破裂音の消失（just・soft）"},
+{ no:9, t:"米軍横田基地のラジオで英語を学ぶ⑨ 語学の力で任務を支える「LEAP」とは", en:"Kanto Connection - LEAP ACE Course", note:"https://note.com/edomurasakihiro/n/n58c8d46873aa", drive:"1_dc2cqS0ZKlbmqkPp1C7xeQDC9DjhHZM", level:"中学3年〜高校生程度", pron:"and の d の消失（dn/nd の d の消失）"},
+{ no:10, t:"米軍横田基地のラジオで英語を学ぶ⑩ 星条旗新聞の印刷所――名刺もポスターも横断幕も", en:"AFN Tokyo Kanto Connection: Stars and Stripes Print Shop", note:"https://note.com/edomurasakihiro/n/naf463487ba68", drive:"1DQtOugKozIW0TFOu6hPWmPHRVAFgISxV", level:"中学3年〜高校生程度", pron:"同化（that you → ザッチュー）"},
+{ no:11, t:"米軍横田基地のラジオで英語を学ぶ⑪ eスポーツ大会へようこそ――ゲーマー集まれ！", en:"Yokota Esports October Annual Tournament", note:"https://note.com/edomurasakihiro/n/n277ceb37724b", drive:"1gP41lrpkaO1ogBVjAR7f501hGtb_Njfm", level:"中学2〜3年程度", pron:"語頭THの変化（at the → アッダ）"},
+{ no:12, t:"米軍横田基地のラジオで英語を学ぶ⑫ ティーンセンターのオープンハウス――13歳から18歳の君たちへ", en:"Yokota Air Base Teen Center Open House", note:"https://note.com/edomurasakihiro/n/n23c00877d816", drive:"1Wb9gD925eYAPck7w_eqdGTX-1kTM-3hk", level:"中学2〜3年程度", pron:"弱形（have to → ハフトゥ）"},
+{ no:13, t:"米軍キャンプ座間のラジオで英語を学ぶ⑬ オクトーバーフェスト――ドイツの味と音楽で楽しむ基地の秋祭り", en:"Camp Zama Oktoberfest", note:"https://note.com/edomurasakihiro/n/n348a83a2a7cc", drive:"18wfIzC5CZ1wH-CPzrW352grnLX7NWqMl", level:"中学2〜3年程度", pron:"二重母音の単母音化（our → アー）"},
+{ no:14, t:"米軍横田基地のラジオで英語を学ぶ⑭ 日本でスピード違反をしたらどうなる？――SOFAと「出国できない」状態", en:"Kanto Connection - Speeding in Japan", note:"https://note.com/edomurasakihiro/n/n5fe98ef50f55", drive:"108yZE2N7ofkHU608HXbNpVqRhXGvzmNT", level:"中学3年〜高校生程度", pron:"n't の省エネ（don't → ドン）"},
+{ no:15, t:"米軍横田基地のラジオで英語を学ぶ⑮ 大学で学び直すチャンス――卒業式は東京・お台場で", en:"Kanto Connection - Education Hour with ERAU", note:"https://note.com/edomurasakihiro/n/n9bd92167ddb5", drive:"11dZ_cILFXXvLTKi9SnMmUaicezyhyI3T", level:"中学2〜3年程度", pron:"語頭Hの脱落（have → アヴ）"},
+{ no:16, t:"米軍横須賀基地のラジオで英語を学ぶ⑯ 100歳の建物が語る歴史――ビルディングC-1の100周年", en:"Building C-1 Centennial Anniversary", note:"https://note.com/edomurasakihiro/n/ncf3434d0e8df", drive:"1fV11CUM0L4SlihwVzWEAHRlltYKLmpQZ", level:"中学2〜3年程度", pron:"弱形（of → アヴ）"},
+{ no:17, t:"米軍横田基地のラジオで英語を学ぶ⑰ SNS投稿の前に考えよう――OPSEC（作戦保全）とは", en:"Social Media OPSEC Radio Spot", note:"https://note.com/edomurasakihiro/n/nea471f28422d", drive:"1M-dlXEmyCdLWmjDxyOBA_sbku05si99U", level:"中学2〜3年程度", pron:"弱形（than → ザン）"},
+{ no:18, t:"米軍横田基地のラジオで英語を学ぶ⑱ 深夜2時でもジムへ――24時間使えるサムライジム", en:"Yokota Samurai Gym 24HR", note:"https://note.com/edomurasakihiro/n/nd663297da875", drive:"1kBSqrwODOtJ-Rev8XYzgvDazNlaBqkQ9", level:"中学2〜3年程度", pron:"gonna/wanna 型の短縮（going to → gonna）"},
+{ no:19, t:"米軍岩国基地のラジオで英語を学ぶ⑲ 海兵隊の誕生日――251年の名誉と伝統", en:"AFN Iwakuni: High Noon Newscast, USMC Birthday", note:"https://note.com/edomurasakihiro/n/n0c185317558e", drive:"1feHlps_Lh7X9fpNc7r65OU8xMoVPnvkq", level:"中学3年〜高校生程度", pron:"弱形（but → バッ）"},
+{ no:20, t:"米軍横田基地のラジオで英語を学ぶ⑳ クレジットスコア――300から850の数字が語る信用の履歴", en:"Navy Federal Credit Score Kanto Connection", note:"https://note.com/edomurasakihiro/n/n9130030beb42", drive:"17EGBZcyM35QSw_GSDpr0iqnMOCvS_53l", level:"中学3年〜高校生程度", pron:"弱形（can → キャン）"},
+{ no:21, t:"米軍横田基地のラジオで英語を学ぶ㉑ 軍人の配偶者の就職を支える新プログラム――GMSCとは", en:"Stars and Stripes Military Spouse Program Kanto Connection", note:"https://note.com/edomurasakihiro/n/n18b66d054015", drive:"1VGTdk4YSJkyyGqKTWTPgzLgci0ZEO0sf", level:"中学3年〜高校生程度", pron:"脱落（front of → フロノヴ）"},
+{ no:22, t:"米軍岩国基地のラジオで英語を学ぶ㉒ 新米ママの孤独を救う「ミニ・アンド・ミー」――親子で集まるプレイグループとは", en:"Mini and Me Play Group", note:"https://note.com/edomurasakihiro/n/nf63b782df83a", drive:"141_tS1KopWwqGcj0CCK6xtb875C52Tlr", level:"中学2年程度", pron:"同化（did you → ディジュー）"},
+{ no:23, t:"Thanksgiving festivities at Misawa Air Base", en:"Thanksgiving festivities at Misawa Air Base", note:"https://note.com/edomurasakihiro/n/n7e7ce85833da", drive:"", level:"", pron:""},
+{ no:24, t:"米軍三沢基地のラジオで英語を学ぶ㉔ ツリー点灯式――クリスマスの幕開けを基地のみんなで", en:"Tree lighting Ceremony 2026 MRR", note:"https://note.com/edomurasakihiro/n/nc50508cd4eb8", drive:"1ws4oodm1chhjetjLWesmSB-u0khQWKg8", level:"中学2〜3年程度", pron:"同化（hot chocolate → ハッチャコレート）"},
+{ no:25, t:"米軍岩国基地のラジオで英語を学ぶ㉕ サンタと記念写真――小さな子どものための「ラーン・アンド・プレイ」", en:"Learn and Play Radio Spot, Marine Corps Air Station Iwakuni", note:"https://note.com/edomurasakihiro/n/na5b4fd1e363e", drive:"1umOzFEO7_pRFI-ZMVv286Ob4cyk-LYyM", level:"中学1〜2年程度", pron:"同化（get your → ゲッチャー）"},
+{ no:26, t:"米軍沖縄のラジオで英語を学ぶ㉖ 沖縄での信頼とマナー――深夜の外出禁止と飲酒のルール", en:"Reflection Spot 2: Trust and Respect", note:"https://note.com/edomurasakihiro/n/nd2771d0f77e3", drive:"19_1grQpaWfMKC7E0Xvz45h4jZzAAQDyt", level:"中学2〜3年程度", pron:"同化（hold your → ホールジャー）"},
+{ no:27, t:"米軍岩国基地のラジオで英語を学ぶ㉗ 日本人を救った海兵隊員――海軍・海兵隊功労章とは", en:"AFN Iwakuni: High Noon Newscast, Navy And Marine Corps Medal", note:"https://note.com/edomurasakihiro/n/n607a985458ca", drive:"1jB5T5v-Z6vGmEhy0PXs2OWcIAOh_Qpw-", level:"中学3年〜高校生程度", pron:"弱形（from → フラム）"},
+{ no:28, t:"米軍沖縄のラジオで英語を学ぶ㉘ サンタの笑い声とおもちゃドライブ――地域の子どもたちへ", en:"Merry Marine Toy Drive", note:"https://note.com/edomurasakihiro/n/n5a5102084eb4", drive:"1HAxl2mKVsC2b8cSI5qOQq5CLLA1mnN9g", level:"中学2年程度", pron:"連結（リエゾン、toys off → トイゾフ）"},
+{ no:29, t:"米軍横田基地のラジオで英語を学ぶ㉙ サンタもお休み？――横田のウィンターフェスティバル12月3日開催", en:"Yokota Winter Festival - Radio Spot", note:"https://note.com/edomurasakihiro/n/n2214b3521b90", drive:"1L9SEVul6SVOEGbuYapCZCzjr060laWjd", level:"中学2年程度", pron:"弱形（have you → ハヴユー）"},
+{ no:30, t:"米軍横田基地のラジオで英語を学ぶ㉚ 初心者ボウリング教室――トモダチレーンズで新しい趣味を", en:"Beginner Bowling At Yokota", note:"https://note.com/edomurasakihiro/n/n9ff8b9892e45", drive:"1mKahEQ7j06uKXvIskDC6_P58EPKW5SiD", level:"中学2〜3年程度", pron:"弱形（the → ザ／ジ）"},
+{ no:31, t:"米軍横田基地のラジオで英語を学ぶ㉛ ビバリー・モーニング演習――基地全体の即応訓練と周辺へのお知らせ", en:"Beverly Morning Exercise at Yokota", note:"https://note.com/edomurasakihiro/n/nf4ea23953933", drive:"1CyHfR-c1qn57uVfg1iFW56oMyYWLbAlL", level:"中学3年〜高校生程度", pron:"連結（リエゾン、simulated alarm → シミュレイテダラーム）"},
+{ no:32, t:"米軍岩国基地のラジオで英語を学ぶ㉜ 冬のスキーツアーへ――広島・サイオトで初心者も安心", en:"Saioto Ski Trip Radio Spot, Marine Corps Air Station Iwakuni, Japan 2026", note:"https://note.com/edomurasakihiro/n/n7eb3140a567c", drive:"1OBQZ-DjKMxsOQ1oSueVsnKnkGUqh5ToE", level:"中学2〜3年程度", pron:"フラップT（waiting → ウェイリン）"},
+{ no:33, t:"米軍嘉手納基地のラジオで英語を学ぶ㉝ ホリデーの準備と安全――留守・飾りつけ・延長コードのルール", en:"holiday safety and preparation guidelines for Kadena Air Base", note:"https://note.com/edomurasakihiro/n/n86911b9b5556", drive:"1f-ZSfqpMze269AxPnueA6kLfhoodidIv", level:"中学3年〜高校生程度", pron:"弱形（for → ファー）"},
+{ no:34, t:"米軍三沢基地のラジオで英語を学ぶ㉞ ウィンターフェスト――冬の買い物市でスキー・スノボの準備をしよう", en:"AFN Misawa Radio Report, Winterfest 2027", note:"https://note.com/edomurasakihiro/n/n445c4632b216", drive:"1mB0SFlBD4Rf1GthoQhzYf4_4DPH6eyCV", level:"中学3年〜高校生程度", pron:"連結（リエゾン、dust off → ダストフ）"},
+{ no:35, t:"米軍佐世保基地のラジオで英語を学ぶ㉟ シドニーで4か国の陸軍が集まる――陸軍対話技術作業部会", en:"AFN Sasebo High Noon: Land Forces Dialogue Technical Working Group", note:"https://note.com/edomurasakihiro/n/na54e947157f8", drive:"1-LbS9uq3hQgW4odHs5QJIfq8v7J7AZSy", level:"高校生程度", pron:"フラップT（United States → ユナイリッ・ステイツ）"},
+{ no:36, t:"米軍三沢基地のラジオで英語を学ぶ㊱ 米軍と自衛隊が一緒に――子どもたちの通学を見守る", en:"AFN Misawa Radio Report, School Crossing Guard Operations", note:"https://note.com/edomurasakihiro/n/ndb4f50bc2ca8", drive:"1q8CnYxZgdssveKDmTBXPW_jEGzw6tv9i", level:"中学3年〜高校生程度", pron:"弱形（with → ウィッ）"},
+{ no:37, t:"米軍三沢基地のラジオで英語を学ぶ㊲ 冬の三沢、光で元気に――ハッピーライトを借りよう", en:"M&FRC Happy Lights", note:"https://note.com/edomurasakihiro/n/n5714c53e4414", drive:"1oofY0nVARdYJHN5WDdnKOUXUdA13ApIC", level:"中学3年〜高校生程度", pron:"同化（natural → ナチュラル）"},
+{ no:38, t:"米軍佐世保基地のラジオで英語を学ぶ㊳ サイパンに寄港――水兵たちが小学校をきれいに", en:"USS Frank Cable Makes Port Visit to Saipan", note:"https://note.com/edomurasakihiro/n/nb647383fbc07", drive:"1_f5cUROsyXlgeGhjObpQ8eAvIk-_pDvK", level:"中学3年〜高校生程度", pron:"弱形（and → アン）"},
+{ no:39, t:"米軍岩国基地のラジオで英語を学ぶ㊴ 最先任上級曹長がやってきた", en:"USPACOM Sgt. Maj. Visit", note:"https://note.com/edomurasakihiro/n/n721fa9516158", drive:"1nMGQZGPP3ANxjLEGKw3Ehmb36TRevBBa", level:"中学3年〜高校生程度", pron:"弱形（to → タ）"},
+{ no:40, t:"Japanese Christmas Traditions", en:"Japanese Christmas Traditions", note:"https://note.com/edomurasakihiro/n/nfc2f3db75da5", drive:"1EGRBcsxgJBO4oV5BaILb4m9N2VfYbJN1", level:"", pron:""},
+{ no:41, t:"米軍三沢基地のラジオで英語を学ぶ㊶ 冬の嵐に備えよう", en:"Winter Safety 2026", note:"https://note.com/edomurasakihiro/n/n130709228f2c", drive:"1nunC4h3g2REDWE20sDLyZjhB8Ir7pKr6", level:"", pron:""}
+];
+var DAILY_BASE = Date.UTC(2026, 9, 31); /* 第1回の公開日 2026-10-31 */
+var AFN_RECORD_URL = "https://muse.ai/s/afn-listening-lab-xue-xi-ji-lu-pu6xqxrwxjxgxolxn/G-6sjBRuCKMTkcstUZPuD01b4GExaVvyMonRMaBQZiA";
+
+/* ================= 状態（ブラウザに自動保存される記録） ================= */
+var state = { counts:{}, under:{}, dates:{}, advice:[], daily:{}};
+var STORAGE_KEY = "english-lab-state-v1";
+function saveState(){
+try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state));} catch(e){}
+}
+function loadState(){
+try {
+var raw = localStorage.getItem(STORAGE_KEY);
+if(!raw) return;
+var s = JSON.parse(raw);
+if(!s || typeof s !== "object") return;
+if(s.counts && typeof s.counts === "object") state.counts = s.counts;
+if(s.under && typeof s.under === "object") state.under = s.under;
+if(s.dates && typeof s.dates === "object") state.dates = s.dates;
+if(Object.prototype.toString.call(s.advice) === "[object Array]") state.advice = s.advice;
+if(s.daily && typeof s.daily === "object") state.daily = s.daily;
+} catch(e){}
+}
+var CAT_CLASS = { "文法":"grammar", "リスニング":"listening"};
+
+function el(id){ return document.getElementById(id);}
+function todayStr(){
+var d = new Date();
+return d.getFullYear() + "年" + (d.getMonth()+1) + "月" + d.getDate() + "日";
+}
+function checksText(n){
+if(n <= 0) return "";
+var s = "", i;
+for(i = 0; i < Math.min(n, 6); i++) s += "☑";
+if(n > 6) s += " ＋" + (n - 6);
+return s;
+}
+var toastTimer = null;
+function toast(msg){
+var t = el("toast"); t.textContent = msg; t.classList.add("show");
+clearTimeout(toastTimer);
+toastTimer = setTimeout(function(){ t.classList.remove("show");}, 2400);
+}
+
+/* ================= 描画 ================= */
+function renderGrades(){
+var host = el("grades"); host.innerHTML = "";
+GRADES.forEach(function(g){
+var units = UNITS.filter(function(u){ return u.g === g.id;});
+var done = units.filter(function(u){ return (state.counts[u.id]||0) > 0;}).length;
+var sec = document.createElement("section");
+sec.className = "grade"; sec.id = g.id;
+var pct = units.length? Math.round(done / units.length * 100): 0;
+var head = '<div class="grade-head"><h2>' + g.label + '</h2><span class="grade-sub">' + g.sub + '</span>' +
+'<span class="grade-count">' + done + " / " + units.length + " 単元 学習済み</span></div>" +
+'<div class="bar" role="progressbar" aria-valuenow="' + pct + '" aria-valuemin="0" aria-valuemax="100" aria-label="' + g.label + 'の進み具合"><i style="width:' + pct + '%"></i></div>';
+sec.innerHTML = head;
+units.forEach(function(u, idx){
+var n = state.counts[u.id] || 0;
+var card = document.createElement("article");
+card.className = "unit" + (n > 0? " done": "");
+var checks = n > 0
+? '<span aria-label="学習' + n + '回">' + checksText(n) + '</span><span class="cnt">' + n + '回</span>'
+: '<span class="none">未学習</span>';
+var date = state.dates[u.id]? '<span class="last-date">最終学習：' + state.dates[u.id] + '</span>': '';
+var uval = state.under[u.id] || 0;
+function ubtn(v, label, cls){
+return '<button type="button" class="u-btn ' + cls + '" data-act="under" data-id="' + u.id + '" data-v="' + v + '" aria-pressed="' + (uval === v) + '">' + label + '</button>';
+}
+var titleHTML = u.url
+? '<a class="unit-link" href="' + u.url + '" target="_blank" rel="noopener">' + u.t + '</a>'
+: u.t;
+var openHTML = u.url
+? '<a class="btn open" href="' + u.url + '" target="_blank" rel="noopener">教材を開く</a>'
+: (u.links
+? u.links.map(function(l){ return '<a class="btn open" href="' + l.url + '" target="_blank" rel="noopener">' + l.t + ' を開く</a>';}).join("")
+: '<span class="soon">教材は準備中</span>');
+var openNote = (u.url || u.links)
+? '<span class="open-note">問題が表示されないときは、右上の「…」をタップして Google Chrome を選択するか、「アプリで開く」で Google Chrome を選択してください。</span>'
+: '';
+card.innerHTML =
+'<div class="no" aria-hidden="true">' + (idx + 1) + '</div>' +
+'<div><h3>' + titleHTML + ' <span class="tag ' + (CAT_CLASS[u.cat]||"") + '">' + u.cat + '</span></h3>' +
+'<p class="desc">' + u.d + '</p><p class="meta">目安 ' + u.min + '分</p></div>' +
+'<div class="controls">' +
+openHTML + openNote +
+'<div class="checks">' + checks + '</div>' +
+'<button type="button" class="btn learn" data-act="learn" data-id="' + u.id + '">学習した ＋1</button>' +
+'<button type="button" class="btn small" data-act="undo" data-id="' + u.id + '"' + (n > 0? "": " disabled") + '>1回戻す</button>' +
+'<div class="understand"><span class="u-lbl">理解度</span>' +
+ubtn(3, "よく分かった", "u3") + ubtn(2, "だいたい", "u2") + ubtn(1, "まだ不安", "u1") +
+'</div>' + date +
+'</div>';
+sec.appendChild(card);
+});
+host.appendChild(sec);
+});
+}
+
+function learnedUnits(){ return UNITS.filter(function(u){ return (state.counts[u.id]||0) > 0;});}
+function totalCount(){ return UNITS.reduce(function(s,u){ return s + (state.counts[u.id]||0);}, 0);}
+function underAvg(){
+var vals = UNITS.filter(function(u){ return state.under[u.id];}).map(function(u){ return state.under[u.id];});
+if(!vals.length) return null;
+return vals.reduce(function(a,b){ return a+b;}, 0) / vals.length;
+}
+function underLabel(avg){
+if(avg === null) return "―";
+if(avg >= 2.6) return "よく分かっている";
+if(avg >= 2.0) return "だいたい分かっている";
+if(avg >= 1.5) return "むらがある";
+return "不安が多め";
+}
+
+function renderStats(){
+el("st-units").innerHTML = learnedUnits().length + "<small> 単元</small>";
+el("st-total").innerHTML = totalCount() + "<small> 回</small>";
+el("st-under").textContent = underLabel(underAvg());
+el("st-advice").innerHTML = state.advice.length + "<small> 回</small>";
+}
+
+function nextUnit(){
+for(var i = 0; i < UNITS.length; i++){ if(!(state.counts[UNITS[i].id] > 0)) return UNITS[i];}
+return null;
+}
+function weakestUnit(){
+var cands = UNITS.filter(function(u){ return state.under[u.id] === 1;});
+if(cands.length) return cands[0];
+cands = UNITS.filter(function(u){ return (state.counts[u.id]||0) === 1 && state.under[u.id] === 2;});
+return cands.length? cands[0]: null;
+}
+function gradeLabel(gid){ for(var i=0;i<GRADES.length;i++) if(GRADES[i].id===gid) return GRADES[i].label; return "";}
+
+function renderReco(){
+var host = el("reco");
+var nx = nextUnit(), wk = weakestUnit();
+var main, side = "";
+var nxT = nx? (nx.url? '<a href="' + nx.url + '" target="_blank" rel="noopener">' + nx.t + '</a>': nx.t): "";
+if(!learnedUnits().length){
+main = '<div class="reco-main"><h2>今日のおすすめ</h2><div class="reco-title">まずは「' + nxT + '」から</div>' +
+'<p>' + gradeLabel(nx.g) + 'の最初の単元です。タイトルをタップすると教材が開きます。学習したら「学習した」を押して、理解度も選んでください。記録がたまるとアドバイスが具体的になります。</p></div>';
+} else if(nx){
+main = '<div class="reco-main"><h2>次に進む単元</h2><div class="reco-title">' + nxT + '</div>' +
+'<p>' + gradeLabel(nx.g) + ' ・ ' + nx.cat + ' ・ 目安' + nx.min + '分 ― 学習順ではここが次の未学習単元です。</p></div>';
+} else {
+main = '<div class="reco-main"><h2>全単元を学習済みです</h2><div class="reco-title">復習で ☑ を重ねましょう</div>' +
+'<p>2回目・3回目の復習が定着を作ります。不安な単元から順に回数を重ねてください。</p></div>';
+}
+if(wk){
+side = '<div class="reco-side"><h3>復習の優先単元</h3><p><strong>' + wk.t + '</strong>（' + gradeLabel(wk.g) + '）<br>理解度が「' + (state.under[wk.id]===1? "まだ不安": "だいたい") + '」のままです。次に進む前に、もう1回やって ☑ を重ねるのがおすすめです。</p></div>';
+} else if(learnedUnits().length){
+side = '<div class="reco-side"><h3>復習の優先単元</h3><p>いま「まだ不安」の単元はありません。この調子で学習順に進みましょう。</p></div>';
+}
+host.innerHTML = main + side;
+}
+
+function renderAll(){ renderGrades(); renderStats(); renderReco();}
+
+/* ================= 操作 ================= */
+document.addEventListener("click", function(ev){
+var b = ev.target.closest? ev.target.closest("button[data-act]"): null;
+if(!b) return;
+var id = b.getAttribute("data-id"), act = b.getAttribute("data-act");
+var unit = null, i;
+for(i = 0; i < UNITS.length; i++) if(UNITS[i].id === id) unit = UNITS[i];
+if(!unit) return;
+if(act === "learn"){
+state.counts[id] = (state.counts[id] || 0) + 1;
+state.dates[id] = todayStr();
+toast("「" + unit.t + "」を記録しました（" + state.counts[id] + "回目）");
+} else if(act === "undo"){
+state.counts[id] = Math.max(0, (state.counts[id] || 0) - 1);
+if(state.counts[id] === 0){ delete state.dates[id];}
+toast("「" + unit.t + "」を1回戻しました");
+} else if(act === "under"){
+state.under[id] = parseInt(b.getAttribute("data-v"), 10);
+if(!(state.counts[id] > 0)){ state.counts[id] = 1; state.dates[id] = todayStr();}
+}
+saveState();
+renderAll();
+});
+
+/* ================= 世界と繋がろう：日替わりレッスン ================= */
+var dailyView = null; /* 表示中の日（ローカル日付の0時） */
+function dateISO(d){
+return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2);
+}
+function dateLabelJP(d){
+var w = ["日","月","火","水","木","金","土"][d.getDay()];
+return d.getFullYear() + "年" + (d.getMonth() + 1) + "月" + d.getDate() + "日（" + w + "）";
+}
+function lessonForDate(d){
+var days = Math.round((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - DAILY_BASE) / 86400000);
+/* 第40回は 2026-12-10 公開（第39回＝2026-12-08 の続きで、12月9日は公開なし）、
+   第41回は 2026-12-11 公開。
+   それ以前の日付は従来の39回ローテーションのまま変えず（過去の記録の対応を守るため）、
+   2026-12-10 以降は41回（41日）サイクルで回します（(days - 1) % 41 により
+   2026-12-10＝第40回、2026-12-11＝第41回、2026-12-12＝第1回となります）。 */
+if(days < 40){
+var n0 = 39;
+return DAILY_LESSONS[((days % n0) + n0) % n0];
+}
+return DAILY_LESSONS[(days - 1) % DAILY_LESSONS.length];
+}
+function dailyLearnedCount(){
+return Object.keys(state.daily).filter(function(k){ return state.daily[k];}).length;
+}
+function renderDaily(){
+if(!dailyView) dailyView = new Date(); dailyView.setHours(0, 0, 0, 0);
+var iso = dateISO(dailyView);
+var L = lessonForDate(dailyView);
+var done = !!state.daily[iso];
+var today = new Date(); today.setHours(0, 0, 0, 0);
+var isToday = dailyView.getTime() === today.getTime();
+var isFuture = dailyView.getTime() > today.getTime();
+el("daily-date").value = iso;
+el("daily-next").disabled = isToday;
+var primary = L.drive
+? "https://drive.google.com/file/d/" + L.drive + "/view?usp=drivesdk"
+: L.note;
+var meta = [];
+if(L.level) meta.push("レベル：" + L.level);
+if(L.pron) meta.push("発音ポイント：" + L.pron);
+var learnBtn = isFuture
+? '<button type="button" class="btn learn" disabled>学習した</button><span class="last-date">未来の日付は、記録は当日にできます</span>'
+: (done
+? '<button type="button" class="btn" data-daily="undo">記録を取り消す</button>'
+: '<button type="button" class="btn learn" data-daily="learn">学習した</button>');
+el("daily-body").innerHTML =
+'<div class="daily-card">' +
+'<div class="d-date">' + dateLabelJP(dailyView) + (isToday? " ― 今日のレッスン": "") + (done? '<span class="d-done">☑ 学習済み</span>': "") + '</div>' +
+'<div class="d-no">AFN Listening Lab 第' + L.no + '回 ／ 全' + DAILY_LESSONS.length + '回から日替わり</div>' +
+'<h3>' + L.t + '</h3>' +
+(L.en && L.en !== L.t? '<div class="d-en">' + L.en + '</div>': "") +
+(meta.length? '<div class="d-meta">' + meta.join(" ／ ") + '</div>': "") +
+'<div class="d-actions">' +
+'<a class="btn open" href="' + primary + '" target="_blank" rel="noopener">教材を開く</a>' +
+(L.drive && L.note? '<a class="btn" href="' + L.note + '" target="_blank" rel="noopener">note記事</a>': "") +
+learnBtn +
+'</div>' +
+'<span class="open-note">問題が表示されないときは、右上の「…」をタップして Google Chrome を選択するか、「アプリで開く」で Google Chrome を選択してください。</span>' +
+'<div class="d-count">「世界と繋がろう」で学習済みの日：' + dailyLearnedCount() + '日分</div>' +
+'<div class="d-all">全レッスンの一覧と記録は <a href="' + AFN_RECORD_URL + '" target="_blank" rel="noopener">AFN Listening Lab 学習記録ページ</a> へ</div>' +
+'</div>';
+}
+el("daily-prev").addEventListener("click", function(){
+dailyView.setDate(dailyView.getDate() - 1); renderDaily();
+});
+el("daily-next").addEventListener("click", function(){
+dailyView.setDate(dailyView.getDate() + 1); renderDaily();
+});
+el("daily-today").addEventListener("click", function(){
+dailyView = new Date(); renderDaily();
+});
+el("daily-date").addEventListener("change", function(){
+var v = el("daily-date").value;
+if(!v) return;
+var p = v.split("-");
+dailyView = new Date(parseInt(p[0], 10), parseInt(p[1], 10) - 1, parseInt(p[2], 10));
+renderDaily();
+});
+el("daily-body").addEventListener("click", function(ev){
+var b = ev.target.closest? ev.target.closest("button[data-daily]"): null;
+if(!b) return;
+var iso = dateISO(dailyView);
+var L = lessonForDate(dailyView);
+if(b.getAttribute("data-daily") === "learn"){
+state.daily[iso] = true;
+toast(dateLabelJP(dailyView) + "のレッスン（第" + L.no + "回）を記録しました");
+} else {
+delete state.daily[iso];
+toast(dateLabelJP(dailyView) + "の記録を取り消しました");
+}
+saveState();
+renderDaily();
+});
+
+/* ================= アドバイス生成 ================= */
+function buildAdvice(){
+var learned = learnedUnits();
+var total = totalCount();
+var avg = underAvg();
+var content = [], under = [], weak = [], prog = [], next = [];
+
+if(!learned.length){
+content.push("まだ学習記録がありません。記録がたまるほど、アドバイスは具体的になります。");
+under.push("理解度の記録もまだありません。単元ごとに「よく分かった／だいたい／まだ不安」を選んでください。");
+weak.push("弱点はまだ判定できません。まず中学1年の最初の単元から記録を始めてください。");
+prog.push("進歩の判定材料はこれから蓄積されます。");
+var f = UNITS[0];
+next.push("最初の一歩は「" + f.t + "」（" + gradeLabel(f.g) + "）です。終わったら「学習した」を押してください。");
+return { content:content, under:under, weak:weak, prog:prog, next:next,
+summary:"記録なし ― まず1単元から"};
+}
+
+/* 学習内容：学年別・分野別 */
+GRADES.forEach(function(g){
+var us = learned.filter(function(u){ return u.g === g.id;});
+if(us.length){
+var c = us.reduce(function(s,u){ return s + state.counts[u.id];}, 0);
+content.push(g.label + "：" + us.length + "単元・延べ" + c + "回（" + us.map(function(u){ return u.t;}).join("、") + "）");
+}
+});
+var cats = {};
+learned.forEach(function(u){ cats[u.cat] = (cats[u.cat]||0) + state.counts[u.id];});
+var catStr = Object.keys(cats).map(function(k){ return k + " " + cats[k] + "回";}).join(" ／ ");
+content.push("分野別の延べ回数：" + catStr);
+var gradeCount = GRADES.filter(function(g){ return learned.some(function(u){ return u.g === g.id;});}).length;
+if(gradeCount >= 2) content.push(gradeCount + "つの学年にまたがって学習しています。他学年の内容も含めて総合的に見ています。");
+
+/* 理解度 */
+if(avg === null){
+under.push("学習済み " + learned.length + "単元のうち、理解度が未入力です。各単元の「理解度」を選ぶと、弱点の判定ができるようになります。");
+} else {
+var n3 = learned.filter(function(u){ return state.under[u.id]===3;}).length;
+var n2 = learned.filter(function(u){ return state.under[u.id]===2;}).length;
+var n1 = learned.filter(function(u){ return state.under[u.id]===1;}).length;
+var n0 = learned.length - n3 - n2 - n1;
+under.push("全体の理解度は「" + underLabel(avg) + "」です（よく分かった " + n3 + "単元 ／ だいたい " + n2 + "単元 ／ まだ不安 " + n1 + "単元" + (n0? " ／ 未入力 " + n0 + "単元": "") + "）。");
+if(n0) under.push("理解度が未入力の単元があります。思い出せるうちに入力すると、次回のアドバイスが正確になります。");
+}
+
+/* 弱点 */
+var weakUnits = learned.filter(function(u){ return state.under[u.id] === 1;});
+weakUnits.forEach(function(u){
+weak.push("「" + u.t + "」（" + gradeLabel(u.g) + "）は理解度が「まだ不安」です。現在 " + state.counts[u.id] + "回学習済み ― 先に進む前に、もう1〜2回の復習を優先してください。");
+});
+var shaky = learned.filter(function(u){ return state.under[u.id] === 2 && state.counts[u.id] === 1;});
+shaky.forEach(function(u){
+weak.push("「" + u.t + "」（" + gradeLabel(u.g) + "）は「だいたい」のまま1回だけです。間を空けてもう1回やると定着度が分かります。");
+});
+/* 学習順の抜け：後の単元をやっているのに前の単元が未学習 */
+GRADES.forEach(function(g){
+var us = UNITS.filter(function(u){ return u.g === g.id;});
+var lastDone = -1, i;
+for(i = 0; i < us.length; i++) if(state.counts[us[i].id] > 0) lastDone = i;
+for(i = 0; i < lastDone; i++){
+if(!(state.counts[us[i].id] > 0)){
+weak.push(g.label + "の「" + us[i].t + "」が未学習のまま、後の単元に進んでいます。土台になる単元なので、先に埋めることをおすすめします。");
+}
+}
+});
+var catNames = ["文法","読解","リスニング","会話"];
+var untouched = catNames.filter(function(c){ return!learned.some(function(u){ return u.cat === c;});});
+if(untouched.length && learned.length >= 3){
+weak.push("まだ手をつけていない分野があります：" + untouched.join("、") + "。文法だけでなく、聞く・読む・話すも回すと力が均等に伸びます。");
+}
+if(!weak.length) weak.push("現時点で目立つ弱点はありません。不安な単元が出てきたら理解度を正直に入力してください。その記録が次のアドバイスに活きます。");
+
+/* 進歩した点 */
+var rep3 = learned.filter(function(u){ return state.counts[u.id] >= 3;});
+var rep2 = learned.filter(function(u){ return state.counts[u.id] === 2;});
+rep3.forEach(function(u){ prog.push("「" + u.t + "」は " + state.counts[u.id] + "回繰り返しました（" + checksText(state.counts[u.id]) + "）。復習回数が3回を超えた単元は定着が期待できます。");});
+if(rep2.length) prog.push("2回目まで進んだ単元：" + rep2.map(function(u){ return u.t;}).join("、") + "。あと1回で定着ラインです。");
+var strong = learned.filter(function(u){ return state.under[u.id] === 3;});
+if(strong.length) prog.push("「よく分かった」と言える単元が " + strong.length + "つあります（" + strong.map(function(u){ return u.t;}).join("、") + "）。");
+GRADES.forEach(function(g){
+var us = UNITS.filter(function(u){ return u.g === g.id;});
+var dn = us.filter(function(u){ return state.counts[u.id] > 0;}).length;
+if(dn === us.length && us.length) prog.push(g.label + "は全 " + us.length + " 単元を学習済みです。学年の一周を達成しました。");
+else if(dn >= Math.ceil(us.length / 2)) prog.push(g.label + "は " + dn + " / " + us.length + " 単元まで進み、半分を超えました。");
+});
+if(total >= 10) prog.push("総学習回数が延べ " + total + " 回に達しました。量の蓄積ができています。");
+if(!prog.length) prog.push("進歩として挙げられる材料はまだ少ない段階です。同じ単元を2回・3回と繰り返すと、ここに定着の記録が増えていきます。");
+
+/* 次の一歩 */
+var wk = weakestUnit();
+if(wk) next.push("最優先は復習です：「" + wk.t + "」（" + gradeLabel(wk.g) + "）をもう1回やって、理解度が上がるか確認してください。");
+var nx = nextUnit();
+if(nx) next.push("新規は学習順の次、「" + nx.t + "」（" + gradeLabel(nx.g) + "・" + nx.cat + "・目安" + nx.min + "分）へ進んでください。");
+else next.push("全単元を一周しました。あとは不安な単元から順に復習回数を重ねる段階です。");
+if(state.advice.length){
+var prev = state.advice[state.advice.length - 1];
+next.push("前回のアドバイス（" + prev.date + "）時点では学習済み " + prev.learnedCount + "単元・延べ" + prev.totalCount + "回でした。今回は " + learned.length + "単元・延べ" + total + "回で、前回からの伸びは " + (total - prev.totalCount) + "回です。");
+}
+
+var summary = "学習済み " + learned.length + "単元・延べ" + total + "回 ／ 理解度：" + underLabel(avg) +
+(weakUnits.length? " ／ 不安 " + weakUnits.length + "単元": "");
+return { content:content, under:under, weak:weak, prog:prog, next:next, summary:summary};
+}
+
+function adviceHTML(a, no, date){
+function sec(title, color, items){
+var lis = items.map(function(x){ return "<li>" + x + "</li>";}).join("");
+return '<div class="adv-sec"><h3><span class="dot" style="background:' + color + '"></span>' + title + '</h3><ul>' + lis + '</ul></div>';
+}
+return '<div class="adv-head"><span class="adv-no">アドバイス #' + no + '</span><span class="adv-date">' + date + '</span></div>' +
+sec("学習内容", "#0d5c40", a.content) +
+sec("理解度", "#2563eb", a.under) +
+sec("弱点", "#b3352a", a.weak) +
+sec("進歩した点", "#d96c14", a.prog) +
+sec("次の一歩", "#6d4fc2", a.next);
+}
+
+function renderHistory(){
+var host = el("history-list");
+if(!state.advice.length){
+host.innerHTML = '<p class="empty-note">まだアドバイスを受けていません。単元を学習してから「アドバイスを受ける」を押してください。</p>';
+return;
+}
+host.innerHTML = "";
+var items = state.advice.slice().reverse();
+items.forEach(function(a, ri){
+var no = state.advice.length - ri;
+var d = document.createElement("details");
+if(ri === 0) d.open = false;
+d.innerHTML = '<summary><span>#' + no + '</span><span class="h-date">' + a.date + '</span><span class="h-sum">' + a.summary + '</span></summary>' +
+'<div class="h-body">' + adviceHTML(a.data, no, a.date) + '</div>';
+host.appendChild(d);
+});
+}
+
+el("btn-advice").addEventListener("click", function(){
+var a = buildAdvice();
+var entry = { date: todayStr(), data: a, summary: a.summary,
+learnedCount: learnedUnits().length, totalCount: totalCount()};
+state.advice.push(entry);
+saveState();
+el("advice-out").innerHTML = adviceHTML(a, state.advice.length, entry.date);
+renderHistory(); renderStats();
+el("advice-out").scrollIntoView({ behavior:"smooth", block:"start"});
+toast("アドバイス #" + state.advice.length + " を作成しました");
+});
+
+function latestAdviceText(){
+if(!state.advice.length) return null;
+var a = state.advice[state.advice.length - 1];
+function lines(title, arr){ return "\n" + arr.map(function(x){ return "・" + x;}).join("\n");}
+return "英語ラボ アドバイス #" + state.advice.length + "（" + a.date + "）\n\n" +
+lines("学習内容", a.data.content) + "\n\n" + lines("理解度", a.data.under) + "\n\n" +
+lines("弱点", a.data.weak) + "\n\n" + lines("進歩した点", a.data.prog) + "\n\n" +
+lines("次の一歩", a.data.next);
+}
+el("btn-copy").addEventListener("click", function(){
+var txt = latestAdviceText();
+if(!txt){ toast("まず「アドバイスを受ける」を押してください"); return;}
+function done(){ toast("最新のアドバイスをコピーしました");}
+if(navigator.clipboard && navigator.clipboard.writeText){
+navigator.clipboard.writeText(txt).then(done, function(){ fallbackCopy(txt); done();});
+} else { fallbackCopy(txt); done();}
+});
+function fallbackCopy(txt){
+var ta = document.createElement("textarea");
+ta.value = txt; ta.style.position = "fixed"; ta.style.opacity = "0";
+document.body.appendChild(ta); ta.select();
+try { document.execCommand("copy");} catch(e){}
+document.body.removeChild(ta);
+}
+
+el("btn-download").addEventListener("click", function(){
+var lines = [];
+lines.push("英語ラボ 学習記録（" + todayStr() + "）");
+lines.push("学習済み単元：" + learnedUnits().length + " ／ 総学習回数：" + totalCount() + "回 ／ 平均理解度：" + underLabel(underAvg()));
+lines.push("");
+GRADES.forEach(function(g){
+lines.push("■ " + g.label);
+UNITS.filter(function(u){ return u.g === g.id;}).forEach(function(u, idx){
+var n = state.counts[u.id] || 0;
+var un = state.under[u.id] === 3? "よく分かった": state.under[u.id] === 2? "だいたい": state.under[u.id] === 1? "まだ不安": "未入力";
+lines.push(" " + (idx+1) + ". " + u.t + "（" + u.cat + "）…" + (n? checksText(n) + " " + n + "回": "未学習") + " ／ 理解度：" + un + (state.dates[u.id]? " ／ 最終：" + state.dates[u.id]: ""));
+});
+lines.push("");
+});
+var dkeys = Object.keys(state.daily).filter(function(k){ return state.daily[k];}).sort();
+lines.push("■ 世界と繋がろう（日替わりAFNレッスン）");
+lines.push(" 学習済みの日：" + dkeys.length + "日分" + (dkeys.length? "（" + dkeys.map(function(k){
+var p = k.split("-");
+var L = lessonForDate(new Date(parseInt(p[0], 10), parseInt(p[1], 10) - 1, parseInt(p[2], 10)));
+return k + " 第" + L.no + "回";
+}).join("、") + "）": ""));
+lines.push("");
+if(state.advice.length){
+lines.push("■ アドバイス履歴");
+state.advice.forEach(function(a, i){ lines.push(" #" + (i+1) + " " + a.date + " ― " + a.summary);});
+}
+var blob = new Blob([lines.join("\n")], { type:"text/plain;charset=utf-8"});
+var url = URL.createObjectURL(blob);
+var aEl = document.createElement("a");
+aEl.href = url; aEl.download = "english-lab-record.txt";
+document.body.appendChild(aEl); aEl.click(); document.body.removeChild(aEl);
+setTimeout(function(){ URL.revokeObjectURL(url);}, 2000);
+toast("学習記録をダウンロードしました");
+});
+
+loadState();
+renderAll();
+renderDaily();
+renderHistory();
+</script>
+</body>
+</html>
