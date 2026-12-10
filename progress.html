@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>学習の進度確認票 ― 文法ラボ・読解ラボ</title>
+<style>
+  body{font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;color:#222;margin:0;background:#f8fafc}
+  .wrap{max-width:860px;margin:0 auto;padding:16px}
+  h1{font-size:1.35em;color:#1d3557;border-bottom:3px solid #1d3557;padding-bottom:6px}
+  h2{font-size:1.1em;color:#1d3557;margin-top:26px}
+  p{line-height:1.8}
+  table{border-collapse:collapse;width:100%;background:#fff}
+  th,td{border:1px solid #cbd5e1;padding:6px 6px;text-align:center;font-size:.95em}
+  th{background:#eef2f7;color:#1d3557}
+  td.unit{text-align:left;font-weight:bold;color:#1d3557;white-space:nowrap}
+  td.cell{cursor:pointer;min-width:2.2em;font-size:1.1em}
+  td.date{font-size:.82em;color:#475569;white-space:nowrap}
+  textarea{width:100%;box-sizing:border-box;font-size:.95em;padding:8px;border:1px solid #94a3b8;border-radius:8px}
+  button{background:#e63946;color:#fff;border:none;border-radius:8px;padding:10px 18px;font-size:1em;cursor:pointer;margin-top:8px}
+  button.sub{background:#457b9d}
+  .note{font-size:.88em;color:#475569}
+  .msg{font-weight:bold;color:#1d3557;margin-top:8px}
+  footer{font-size:.8em;color:#666;text-align:center;padding:16px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>📊 学習の進度確認票 ― 文法ラボ・読解ラボ</h1>
+<p>どこまで勉強したか、1枚で見るための票だよ。評価は ◎（全部正解）・◯（7割以上）・△（4割以上）・☓（4割未満）。同じ問題をくり返し解いて、◎に変えていこう。</p>
+<p>🌐 この票は、開いたブラウザの中に記録が保存されるよ。いつも同じブラウザで開いてね。</p>
+
+<h2>進度コードを読み込む</h2>
+<p>各単元の「📊 学習の進度」にある進度コードをコピーして、ここに貼って「読み込む」を押してね（何行でも貼れるよ）。</p>
+<textarea id="codeIn" rows="3" placeholder="例：R1;0=◎;2=◯;3=△;4=81;date=2026-11-09"></textarea>
+<br><button onclick="importCodes()">読み込む</button>
+<div class="msg" id="importMsg"></div>
+
+<h2>📖 英文読解ラボ</h2>
+<table id="readingTable">
+<tr><th>単元</th><th>⓪ ことば</th><th>② 内容理解</th><th>③ 段落読み</th><th>④ 速読（語/分）</th><th>最後に勉強した日</th></tr>
+</table>
+
+<h2>✏️ 英文法ラボ</h2>
+<table id="grammarTable">
+<tr><th>単元</th><th>総合の評価</th><th>最後に勉強した日</th></tr>
+</table>
+<p class="note">※ セルをタップすると、評価を手で変えることもできるよ（―→◎→◯→△→☓の順に変わる）。文法ラボの進度コード対応は、これからの単元から順次始まるよ。</p>
+<p><button class="sub" onclick="clearAll()">記録を全部消す</button></p>
+<div id="clearConfirm" style="display:none">
+<p class="msg">記録を全部消しますか？</p>
+<button onclick="doClear()">消す</button>
+<button class="sub" onclick="cancelClear()">やめる</button>
+</div>
+<footer>学習の進度確認票／ 英文法ラボ・英文読解ラボ</footer>
+</div>
+<script>
+var KEY="lab_progress_sheet_v1";
+var READING=[["R1","世界の学校のちがい（中1）"]];
+var GRAMMAR=[["A1","be動詞の文"],["A2","be動詞の否定文と疑問文"],["A3","一般動詞の文（現在）"],["A4","一般動詞の否定文・疑問文"],["A5","名詞の複数形と代名詞"],["A6","this/that・所有の表現"],["A7","命令文と Let's"],["A8","疑問詞の文"],["A9","can の文"],["A10","現在進行形"],["A11","過去形"],["A12","過去進行形と未来の入口"],["B1","未来の表現"],["B2","義務の表現"],["B3","文をつなぐ"],["B3A","文をつなぐ① that"],["B3B","文をつなぐ② when・if"],["B4","不定詞"],["B5","動名詞"],["C1","関係代名詞（主格）"],["C3","分詞の修飾"],["G1","関係副詞"]];
+var MARKS=["―","◎","◯","△","☓"];
+function load(){try{return JSON.parse(localStorage.getItem(KEY)||"{}");}catch(e){return {};}}
+function save(d){try{localStorage.setItem(KEY,JSON.stringify(d));}catch(e){}}
+function cyc(m){var i=MARKS.indexOf(m);if(i<0)i=0;return MARKS[(i+1)%MARKS.length];}
+function render(){
+  var d=load();
+  var rt=document.getElementById("readingTable");
+  rt.querySelectorAll("tr.row").forEach(function(r){r.remove();});
+  READING.forEach(function(u){
+    var e=d[u[0]]||{};
+    var tr=document.createElement("tr");tr.className="row";
+    tr.innerHTML="<td class='unit'>"+u[0]+" "+u[1]+"</td>"
+      +cell(u[0],"0",e["0"]||"―")+cell(u[0],"2",e["2"]||"―")+cell(u[0],"3",e["3"]||"―")
+      +"<td>"+(e["4"]?e["4"]:"―")+"</td>"
+      +"<td class='date'>"+(e.date||"")+"</td>";
+    rt.appendChild(tr);
+  });
+  var gt=document.getElementById("grammarTable");
+  gt.querySelectorAll("tr.row").forEach(function(r){r.remove();});
+  GRAMMAR.forEach(function(u){
+    var e=d[u[0]]||{};
+    var tr=document.createElement("tr");tr.className="row";
+    tr.innerHTML="<td class='unit'>"+u[0]+" "+u[1]+"</td>"
+      +cell(u[0],"all",e.all||"―")
+      +"<td class='date'>"+(e.date||"")+"</td>";
+    gt.appendChild(tr);
+  });
+  document.querySelectorAll("td.cell").forEach(function(td){
+    td.addEventListener("click",function(){
+      var d2=load();var unit=td.getAttribute("data-unit"),sec=td.getAttribute("data-sec");
+      if(!d2[unit])d2[unit]={};
+      if(sec==="4"){return;}
+      d2[unit][sec]=cyc(d2[unit][sec]||"―");
+      save(d2);render();
+    });
+  });
+}
+function cell(unit,sec,val){return "<td class='cell' data-unit='"+unit+"' data-sec='"+sec+"'>"+val+"</td>";}
+function importCodes(){
+  var text=document.getElementById("codeIn").value.trim();
+  var msg=document.getElementById("importMsg");
+  if(!text){msg.textContent="コードが貼られていないよ。";return;}
+  var d=load();var n=0;
+  text.split(/\n/).forEach(function(line){
+    line=line.trim();if(!line)return;
+    var parts=line.split(";");
+    var unit=parts[0].trim();
+    if(!unit)return;
+    if(!d[unit])d[unit]={};
+    parts.slice(1).forEach(function(p){
+      var kv=p.split("=");if(kv.length!==2)return;
+      var k=kv[0].trim(),v=kv[1].trim();
+      if(k==="date"){d[unit].date=v;}
+      else{d[unit][k]=v;}
+    });
+    n++;
+  });
+  save(d);render();
+  msg.textContent=n+" 件のコードを読み込んだよ。";
+}
+function clearAll(){
+  document.getElementById("clearConfirm").style.display="block";
+}
+function cancelClear(){
+  document.getElementById("clearConfirm").style.display="none";
+}
+function doClear(){
+  try{localStorage.removeItem(KEY);}catch(e){}
+  document.getElementById("clearConfirm").style.display="none";
+  render();
+  document.getElementById("importMsg").textContent="記録を消したよ。";
+}
+render();
+</script>
+</body>
+</html>
