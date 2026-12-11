@@ -496,7 +496,7 @@ var UNITS = [
 UNITS.forEach(function(u, i){ if(!u.id) u.id = "u" + (i + 1); u.order = i + 1;});
 
 /* ================= 世界と繋がろう：日替わりレッスンのデータ =================
-   AFN Listening Lab 全41回（学習記録ページのデータと同一）。
+   AFN Listening Lab 全42回（学習記録ページのデータと同一）。
    日付 → レッスン の対応は DAILY_BASE（第1回の公開日）からの日数で固定され、
    過去の日付を開いても、その日のレッスンは常に同じになります。 */
 var DAILY_LESSONS = [
@@ -540,7 +540,8 @@ var DAILY_LESSONS = [
 { no:38, t:"米軍佐世保基地のラジオで英語を学ぶ㊳ サイパンに寄港――水兵たちが小学校をきれいに", en:"USS Frank Cable Makes Port Visit to Saipan", note:"https://note.com/edomurasakihiro/n/nb647383fbc07", drive:"1_f5cUROsyXlgeGhjObpQ8eAvIk-_pDvK", level:"中学3年〜高校生程度", pron:"弱形（and → アン）"},
 { no:39, t:"米軍岩国基地のラジオで英語を学ぶ㊴ 最先任上級曹長がやってきた", en:"USPACOM Sgt. Maj. Visit", note:"https://note.com/edomurasakihiro/n/n721fa9516158", drive:"1nMGQZGPP3ANxjLEGKw3Ehmb36TRevBBa", level:"中学3年〜高校生程度", pron:"弱形（to → タ）"},
 { no:40, t:"Japanese Christmas Traditions", en:"Japanese Christmas Traditions", note:"https://note.com/edomurasakihiro/n/nfc2f3db75da5", drive:"1EGRBcsxgJBO4oV5BaILb4m9N2VfYbJN1", level:"", pron:""},
-{ no:41, t:"米軍三沢基地のラジオで英語を学ぶ㊶ 冬の嵐に備えよう", en:"Winter Safety 2026", note:"https://note.com/edomurasakihiro/n/n130709228f2c", drive:"1nunC4h3g2REDWE20sDLyZjhB8Ir7pKr6", level:"", pron:""}
+{ no:41, t:"米軍三沢基地のラジオで英語を学ぶ㊶ 冬の嵐に備えよう", en:"Winter Safety 2026", note:"https://note.com/edomurasakihiro/n/n130709228f2c", drive:"1nunC4h3g2REDWE20sDLyZjhB8Ir7pKr6", level:"", pron:""},
+{ no:42, t:"Bowling Season（AFN Iwakuni）", en:"Bowling Season（AFN Iwakuni）", note:"https://note.com/edomurasakihiro/n/n2bb42332fd1c", drive:"1wxUg8EtkslbmBTqLINbl_BXcZSAvWCyj", level:"", pron:""}
 ];
 var DAILY_BASE = Date.UTC(2026, 9, 31); /* 第1回の公開日 2026-10-31 */
 var AFN_RECORD_URL = "https://muse.ai/s/afn-listening-lab-xue-xi-ji-lu-pu6xqxrwxjxgxolxn/G-6sjBRuCKMTkcstUZPuD01b4GExaVvyMonRMaBQZiA";
@@ -737,8 +738,8 @@ var days = Math.round((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - DA
 /* 第40回は 2026-12-10 公開（第39回＝2026-12-08 の続きで、12月9日は公開なし）、
    第41回は 2026-12-11 公開。
    それ以前の日付は従来の39回ローテーションのまま変えず（過去の記録の対応を守るため）、
-   2026-12-10 以降は41回（41日）サイクルで回します（(days - 1) % 41 により
-   2026-12-10＝第40回、2026-12-11＝第41回、2026-12-12＝第1回となります）。 */
+   2026-12-10 以降は42回（42日）サイクルで回します（(days - 1) % 42 により
+   2026-12-10＝第40回、2026-12-11＝第41回、2026-12-12＝第42回、2026-12-13＝第1回となります）。 */
 if(days < 40){
 var n0 = 39;
 return DAILY_LESSONS[((days % n0) + n0) % n0];
