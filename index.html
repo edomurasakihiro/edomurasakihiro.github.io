@@ -326,8 +326,8 @@ html{ scroll-behavior:auto;}
 
 <section class="daily" id="daily">
 <div class="daily-box">
-<h2>世界と繋がろう ― 今日のAFNレッスン</h2>
-<p class="daily-intro">AFN Listening Lab のレッスンが、<strong>日付ごとに1つずつ</strong>決まっています。開いたその日のレッスンが表示されるので、毎日ちがう英語に出会えます。過去の日付にもさかのぼって、その日のレッスンを見直せます。聞き終わったら、その日の分を「学習した」と記録してください。</p>
+<h2>世界と繋がろう ― 今日のAFN/VOAレッスン</h2>
+<p class="daily-intro">AFN/VOA Listening Lab のレッスンが、<strong>日付ごとに1つずつ</strong>決まっています。開いたその日のレッスンが表示されるので、毎日ちがう英語に出会えます。過去の日付にもさかのぼって、その日のレッスンを見直せます。聞き終わったら、その日の分を「学習した」と記録してください。</p>
 <div class="daily-nav">
 <button class="btn small" id="daily-prev" type="button">← 前の日</button>
 <input type="date" id="daily-date" aria-label="日付を選ぶ" />
@@ -413,7 +413,7 @@ html{ scroll-behavior:auto;}
 
 <section class="links" id="songs">
 <h2>曲で学ぶ英語</h2>
-<p>歌を題材に英語を学ぶ、noteの連載記事です。同じ記事を日本語版・英語版・ベトナム語版で読めます。</p>
+<p>歌を題材に英語を学ぶ、noteの連載記事です。「上を向いて歩こう」は日本語版・英語版・ベトナム語版で読めます。「Hotel California」では、歌詞の英語のポイントとともに、夢を持つことと欲張ることについて考えます。</p>
 <div class="link-list">
 <a class="ext-link" href="https://note.com/edomurasakihiro/n/nf81cd1119b11" target="_blank" rel="noopener">
 <span class="site">J-POPを世界へ 01「上を向いて歩こう」坂本九 ― 日本語版 <span class="arr">→</span></span>
@@ -426,6 +426,10 @@ html{ scroll-behavior:auto;}
 <a class="ext-link" href="https://note.com/edomurasakihiro/n/n225b7c62b529" target="_blank" rel="noopener">
 <span class="site">J-POPを世界へ 01「上を向いて歩こう」坂本九 ― ベトナム語版 <span class="arr">→</span></span>
 <p>同じ記事のベトナム語版（Phiên bản tiếng Việt）です。</p>
+</a>
+<a class="ext-link" href="https://note.com/edomurasakihiro/n/n67f2e9b8dc15" target="_blank" rel="noopener">
+<span class="site">夢を持つことと、欲張ること――『Hotel California』50年目の問い <span class="arr">→</span></span>
+<p>イーグルス「Hotel California」を、check out と leave の違いなど英語のポイントとともに読み直す記事です。</p>
 </a>
 </div>
 </section>
@@ -496,7 +500,7 @@ var UNITS = [
 UNITS.forEach(function(u, i){ if(!u.id) u.id = "u" + (i + 1); u.order = i + 1;});
 
 /* ================= 世界と繋がろう：日替わりレッスンのデータ =================
-   AFN Listening Lab 全42回（学習記録ページのデータと同一）。
+   AFN/VOA Listening Lab 全43回（学習記録ページのデータと同一）。
    日付 → レッスン の対応は DAILY_BASE（第1回の公開日）からの日数で固定され、
    過去の日付を開いても、その日のレッスンは常に同じになります。 */
 var DAILY_LESSONS = [
@@ -541,7 +545,8 @@ var DAILY_LESSONS = [
 { no:39, t:"米軍岩国基地のラジオで英語を学ぶ㊴ 最先任上級曹長がやってきた", en:"USPACOM Sgt. Maj. Visit", note:"https://note.com/edomurasakihiro/n/n721fa9516158", drive:"1nMGQZGPP3ANxjLEGKw3Ehmb36TRevBBa", level:"中学3年〜高校生程度", pron:"弱形（to → タ）"},
 { no:40, t:"Japanese Christmas Traditions", en:"Japanese Christmas Traditions", note:"https://note.com/edomurasakihiro/n/nfc2f3db75da5", drive:"1EGRBcsxgJBO4oV5BaILb4m9N2VfYbJN1", level:"", pron:""},
 { no:41, t:"米軍三沢基地のラジオで英語を学ぶ㊶ 冬の嵐に備えよう", en:"Winter Safety 2026", note:"https://note.com/edomurasakihiro/n/n130709228f2c", drive:"1nunC4h3g2REDWE20sDLyZjhB8Ir7pKr6", level:"", pron:""},
-{ no:42, t:"Bowling Season（AFN Iwakuni）", en:"Bowling Season（AFN Iwakuni）", note:"https://note.com/edomurasakihiro/n/n2bb42332fd1c", drive:"1wxUg8EtkslbmBTqLINbl_BXcZSAvWCyj", level:"", pron:""}
+{ no:42, t:"Bowling Season（AFN Iwakuni）", en:"Bowling Season（AFN Iwakuni）", note:"https://note.com/edomurasakihiro/n/n2bb42332fd1c", drive:"1wxUg8EtkslbmBTqLINbl_BXcZSAvWCyj", level:"", pron:""},
+{ no:43, t:"Woven City ― トヨタのAI実験都市（VOA Learning English）", en:"Woven City", note:"", drive:"1a83FVNDhgNpzorW_YM7FS8T3SFC3fFLX", url:"https://drive.google.com/file/d/1a83FVNDhgNpzorW_YM7FS8T3SFC3fFLX/view?usp=sharing", level:"", pron:""}
 ];
 var DAILY_BASE = Date.UTC(2026, 9, 31); /* 第1回の公開日 2026-10-31 */
 var AFN_RECORD_URL = "https://muse.ai/s/afn-listening-lab-xue-xi-ji-lu-pu6xqxrwxjxgxolxn/G-6sjBRuCKMTkcstUZPuD01b4GExaVvyMonRMaBQZiA";
@@ -736,10 +741,11 @@ return d.getFullYear() + "年" + (d.getMonth() + 1) + "月" + d.getDate() + "日
 function lessonForDate(d){
 var days = Math.round((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - DAILY_BASE) / 86400000);
 /* 第40回は 2026-12-10 公開（第39回＝2026-12-08 の続きで、12月9日は公開なし）、
-   第41回は 2026-12-11 公開。
+   第41回は 2026-12-11、第42回は 2026-12-12、第43回は 2026-12-13 公開。
    それ以前の日付は従来の39回ローテーションのまま変えず（過去の記録の対応を守るため）、
-   2026-12-10 以降は42回（42日）サイクルで回します（(days - 1) % 42 により
-   2026-12-10＝第40回、2026-12-11＝第41回、2026-12-12＝第42回、2026-12-13＝第1回となります）。 */
+   2026-12-10 以降は43回（43日）サイクルで回します（(days - 1) % 43 により
+   2026-12-10＝第40回、2026-12-11＝第41回、2026-12-12＝第42回、
+   2026-12-13＝第43回、2026-12-14＝第1回となります）。 */
 if(days < 40){
 var n0 = 39;
 return DAILY_LESSONS[((days % n0) + n0) % n0];
@@ -759,9 +765,11 @@ var isToday = dailyView.getTime() === today.getTime();
 var isFuture = dailyView.getTime() > today.getTime();
 el("daily-date").value = iso;
 el("daily-next").disabled = isToday;
-var primary = L.drive
+var primary = L.url
+? L.url
+: (L.drive
 ? "https://drive.google.com/file/d/" + L.drive + "/view?usp=drivesdk"
-: L.note;
+: L.note);
 var meta = [];
 if(L.level) meta.push("レベル：" + L.level);
 if(L.pron) meta.push("発音ポイント：" + L.pron);
@@ -773,7 +781,7 @@ var learnBtn = isFuture
 el("daily-body").innerHTML =
 '<div class="daily-card">' +
 '<div class="d-date">' + dateLabelJP(dailyView) + (isToday? " ― 今日のレッスン": "") + (done? '<span class="d-done">☑ 学習済み</span>': "") + '</div>' +
-'<div class="d-no">AFN Listening Lab 第' + L.no + '回 ／ 全' + DAILY_LESSONS.length + '回から日替わり</div>' +
+'<div class="d-no">AFN/VOA Listening Lab 第' + L.no + '回 ／ 全' + DAILY_LESSONS.length + '回から日替わり</div>' +
 '<h3>' + L.t + '</h3>' +
 (L.en && L.en !== L.t? '<div class="d-en">' + L.en + '</div>': "") +
 (meta.length? '<div class="d-meta">' + meta.join(" ／ ") + '</div>': "") +
