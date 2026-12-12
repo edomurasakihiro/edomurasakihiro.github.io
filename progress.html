@@ -36,7 +36,7 @@
   button{background:#e63946;color:#fff;border:none;border-radius:8px;padding:10px 18px;font-size:1em;cursor:pointer;margin-top:8px}
   button.sub{background:#457b9d}
   .note{font-size:.88em;color:#475569}
-  .msg{font-weight:bold;color:#1d3557;margin-top:8px}
+  .msg{font-weight:bold;color:#1d3557;margin-top:8px;white-space:pre-line;line-height:1.7}
   footer{font-size:.8em;color:#666;text-align:center;padding:16px}
 </style>
 </head>
@@ -47,7 +47,7 @@
 <p>🌐 この票は、開いたブラウザの中に記録が保存されるよ。いつも同じブラウザで開いてね。</p>
 
 <h2>進度コードを読み込む</h2>
-<p>各単元の「📊 学習の進度」にある進度コードをコピーして、ここに貼って「読み込む」を押してね（何行でも貼れるよ）。</p>
+<p>各単元の「📊 学習の進度」にあるワンタップ送信ボタンを押すと、この票が開いて自動で記録されるよ。ボタンが使えないときは、進度コードをコピーしてここに貼って「読み込む」を押してね（何行でも貼れるよ）。</p>
 <textarea id="codeIn" rows="3" placeholder="例：R1;0=◎;2=◯;3=△;4=81;date=2026-11-09"></textarea>
 <br><button onclick="importCodes()">読み込む</button>
 <div class="msg" id="importMsg"></div>
@@ -141,27 +141,69 @@ function render(){
   });
 }
 function cell(unit,sec,val){return "<td class='cell' data-unit='"+unit+"' data-sec='"+sec+"'>"+val+"</td>";}
-function importCodes(){
-  var text=document.getElementById("codeIn").value.trim();
-  var msg=document.getElementById("importMsg");
-  if(!text){msg.textContent="コードが貼られていないよ。";return;}
-  var d=load();var n=0;
+function unitLabel(unit){
+  var lists=[READING,GRAMMAR,AFN];
+  for(var i=0;i<lists.length;i++){
+    for(var j=0;j<lists[i].length;j++){
+      if(lists[i][j][0]===unit)return unit+" "+lists[i][j][1];
+    }
+  }
+  if(unit==="MT")return "マイテーマ英会話";
+  return unit;
+}
+var KEY_LABELS={"all":"総合","0":"ことば","2":"内容理解","3":"段落読み","4":"速読（語/分）","sessions":"練習セッション数","themes":"完了テーマ数","date":"日付"};
+function importText(text){
+  var d=load();var details=[];
   text.split(/\n/).forEach(function(line){
     line=line.trim();if(!line)return;
     var parts=line.split(";");
     var unit=parts[0].trim();
     if(!unit)return;
     if(!d[unit])d[unit]={};
+    var entries=[];
     parts.slice(1).forEach(function(p){
       var kv=p.split("=");if(kv.length!==2)return;
       var k=kv[0].trim(),v=kv[1].trim();
       if(k==="date"){d[unit].date=v;}
       else{d[unit][k]=v;}
+      entries.push((KEY_LABELS[k]||k)+"="+v);
     });
-    n++;
+    details.push({unit:unit,entries:entries});
   });
   save(d);render();
-  msg.textContent=n+" 件のコードを読み込んだよ。";
+  return details;
+}
+function showImportMsg(details,auto){
+  var msg=document.getElementById("importMsg");
+  if(!details.length){msg.textContent="読み込めるコードがなかったよ。";return;}
+  var lines=[(auto?"✅ ワンタップ送信で、":"")+details.length+" 件のコードを読み込んで記録したよ。"];
+  details.forEach(function(dt){
+    lines.push("・"+unitLabel(dt.unit)+(dt.entries.length?"："+dt.entries.join("、"):""));
+  });
+  msg.textContent=lines.join("\n");
+}
+function importCodes(){
+  var text=document.getElementById("codeIn").value.trim();
+  var msg=document.getElementById("importMsg");
+  if(!text){msg.textContent="コードが貼られていないよ。";return;}
+  showImportMsg(importText(text),false);
+}
+function importFromFragment(){
+  var hash=window.location.hash||"";
+  if(hash.indexOf("code=")<0)return;
+  var codes=[];
+  hash.replace(/^#/,"").split("&").forEach(function(pair){
+    var i=pair.indexOf("=");
+    if(i>0&&pair.slice(0,i)==="code"){
+      var raw=pair.slice(i+1);
+      try{codes.push(decodeURIComponent(raw.replace(/\+/g," ")));}
+      catch(e){codes.push(raw);}
+    }
+  });
+  if(!codes.length)return;
+  var text=codes.join("\n").trim();
+  if(text){showImportMsg(importText(text),true);}
+  try{history.replaceState(null,"",window.location.pathname+window.location.search);}catch(e){}
 }
 function clearAll(){
   document.getElementById("clearConfirm").style.display="block";
@@ -175,7 +217,9 @@ function doClear(){
   render();
   document.getElementById("importMsg").textContent="記録を消したよ。";
 }
+window.addEventListener("hashchange",importFromFragment);
 render();
+importFromFragment();
 </script>
 </body>
 </html>
