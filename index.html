@@ -515,7 +515,7 @@ var UNITS = [
 UNITS.forEach(function(u, i){ if(!u.id) u.id = "u" + (i + 1); u.order = i + 1;});
 
 /* ================= 世界と繋がろう：日替わりレッスンのデータ =================
-   AFN/VOA Listening Lab 全43回（学習記録ページのデータと同一）。
+   AFN/VOA Listening Lab 全44回（学習記録ページのデータと同一）。
    日付 → レッスン の対応は DAILY_BASE（第1回の公開日）からの日数で固定され、
    過去の日付を開いても、その日のレッスンは常に同じになります。 */
 var DAILY_LESSONS = [
@@ -561,7 +561,8 @@ var DAILY_LESSONS = [
 { no:40, t:"Japanese Christmas Traditions", en:"Japanese Christmas Traditions", note:"https://note.com/edomurasakihiro/n/nfc2f3db75da5", drive:"1EGRBcsxgJBO4oV5BaILb4m9N2VfYbJN1", level:"", pron:""},
 { no:41, t:"米軍三沢基地のラジオで英語を学ぶ㊶ 冬の嵐に備えよう", en:"Winter Safety 2026", note:"https://note.com/edomurasakihiro/n/n130709228f2c", drive:"1nunC4h3g2REDWE20sDLyZjhB8Ir7pKr6", level:"", pron:""},
 { no:42, t:"Bowling Season（AFN Iwakuni）", en:"Bowling Season（AFN Iwakuni）", note:"https://note.com/edomurasakihiro/n/n2bb42332fd1c", drive:"1wxUg8EtkslbmBTqLINbl_BXcZSAvWCyj", level:"", pron:""},
-{ no:43, t:"Woven City ― トヨタのAI実験都市（VOA Learning English）", en:"Woven City", note:"", drive:"1a83FVNDhgNpzorW_YM7FS8T3SFC3fFLX", url:"https://drive.google.com/file/d/1a83FVNDhgNpzorW_YM7FS8T3SFC3fFLX/view?usp=sharing", level:"", pron:""}
+{ no:43, t:"Woven City ― トヨタのAI実験都市（VOA Learning English）", en:"Woven City", note:"", drive:"1a83FVNDhgNpzorW_YM7FS8T3SFC3fFLX", url:"https://drive.google.com/file/d/1a83FVNDhgNpzorW_YM7FS8T3SFC3fFLX/view?usp=sharing", level:"", pron:""},
+{ no:44, t:"Holiday Blues - Kanto Connection（AFN Tokyo）", en:"Holiday Blues - Kanto Connection", note:"https://note.com/edomurasakihiro/n/n8148c28ac361", drive:"1khNLadUDOzWsc8rs67U2fp5YKXunoUhV", url:"https://drive.google.com/file/d/1khNLadUDOzWsc8rs67U2fp5YKXunoUhV/view?usp=sharing", level:"", pron:""}
 ];
 var DAILY_BASE = Date.UTC(2026, 9, 31); /* 第1回の公開日 2026-10-31 */
 var AFN_RECORD_URL = "https://muse.ai/s/afn-listening-lab-xue-xi-ji-lu-pu6xqxrwxjxgxolxn/G-6sjBRuCKMTkcstUZPuD01b4GExaVvyMonRMaBQZiA";
@@ -756,11 +757,12 @@ return d.getFullYear() + "年" + (d.getMonth() + 1) + "月" + d.getDate() + "日
 function lessonForDate(d){
 var days = Math.round((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - DAILY_BASE) / 86400000);
 /* 第40回は 2026-12-10 公開（第39回＝2026-12-08 の続きで、12月9日は公開なし）、
-   第41回は 2026-12-11、第42回は 2026-12-12、第43回は 2026-12-13 公開。
+   第41回は 2026-12-11、第42回は 2026-12-12、第43回は 2026-12-13、
+   第44回は 2026-12-14 公開。
    それ以前の日付は従来の39回ローテーションのまま変えず（過去の記録の対応を守るため）、
-   2026-12-10 以降は43回（43日）サイクルで回します（(days - 1) % 43 により
+   2026-12-10 以降は44回（44日）サイクルで回します（(days - 1) % 44 により
    2026-12-10＝第40回、2026-12-11＝第41回、2026-12-12＝第42回、
-   2026-12-13＝第43回、2026-12-14＝第1回となります）。 */
+   2026-12-13＝第43回、2026-12-14＝第44回、2026-12-15＝第1回となります）。 */
 if(days < 40){
 var n0 = 39;
 return DAILY_LESSONS[((days % n0) + n0) % n0];
