@@ -181,7 +181,7 @@ function importText(text){
       var kv=p.split("=");if(kv.length!==2)return;
       var k=kv[0].trim(),v=kv[1].trim();
       if(k==="date"){d[unit].date=v;}
-      else{d[unit][k]=v;}
+      else{d[unit][k]=(v==="\u25cb"?"\u25ef":v);}
       entries.push((KEY_LABELS[k]||k)+"="+v);
     });
     details.push({unit:unit,entries:entries});
@@ -205,21 +205,36 @@ function importCodes(){
   showImportMsg(importText(text),false);
 }
 function importFromFragment(){
-  var hash=window.location.hash||"";
-  if(hash.indexOf("code=")<0)return;
   var codes=[];
-  hash.replace(/^#/,"").split("&").forEach(function(pair){
-    var i=pair.indexOf("=");
-    if(i>0&&pair.slice(0,i)==="code"){
-      var raw=pair.slice(i+1);
-      try{codes.push(decodeURIComponent(raw.replace(/\+/g," ")));}
-      catch(e){codes.push(raw);}
-    }
+  [window.location.search||"",window.location.hash||""].forEach(function(part){
+    part.replace(/^[?#]/,"").split("&").forEach(function(pair){
+      var i=pair.indexOf("=");
+      if(i>0&&pair.slice(0,i)==="code"){
+        var raw=pair.slice(i+1);
+        var v;
+        try{v=decodeURIComponent(raw.replace(/\+/g," "));}
+        catch(e){v=raw;}
+        if(codes.indexOf(v)<0)codes.push(v);
+      }
+    });
   });
   if(!codes.length)return;
   var text=codes.join("\n").trim();
-  if(text){showImportMsg(importText(text),true);}
-  try{history.replaceState(null,"",window.location.pathname+window.location.search);}catch(e){}
+  if(text){
+    document.getElementById("codeIn").value=text;
+    var details=importText(text);
+    showImportMsg(details,true);
+    if(details.length){
+      var unit=details[details.length-1].unit;
+      var cellEl=document.querySelector("td.cell[data-unit='"+unit+"']");
+      if(cellEl){
+        var row=cellEl.parentNode;
+        row.style.background="#fff3cd";
+        if(row.scrollIntoView)row.scrollIntoView({block:"center"});
+      }
+    }
+  }
+  try{history.replaceState(null,"",window.location.pathname);}catch(e){}
 }
 function clearAll(){
   document.getElementById("clearConfirm").style.display="block";
