@@ -319,6 +319,7 @@ html{ scroll-behavior:auto;}
 <a class="chip" href="#g3">中学3年</a>
 <a class="chip" href="#g4">高校・発展</a>
 <a class="chip" href="#daily">世界と繋がろう</a>
+<a class="chip" href="pronunciation.html">発音一覧</a>
 <a class="chip primary" href="#advice">AIアドバイス</a>
 <a class="chip" href="#links">NHKなどのリンク</a>
 </nav>
@@ -329,6 +330,7 @@ html{ scroll-behavior:auto;}
 <div class="daily-box">
 <h2>世界と繋がろう ― 今日のAFN/VOAレッスン</h2>
 <p class="daily-intro">AFN/VOA Listening Lab のレッスンが、<strong>日付ごとに1つずつ</strong>決まっています。開いたその日のレッスンが表示されるので、毎日ちがう英語に出会えます。過去の日付にもさかのぼって、その日のレッスンを見直せます。聞き終わったら、その日の分を「学習した」と記録してください。</p>
+<p class="daily-intro">聞き取りにくい音の仕組みは、<a href="pronunciation.html">発音一覧（弱形・連結・フラップなど22現象）</a>で、例とレッスンへのリンク付きで確認できます。各レッスンの発音ポイントからも、該当する現象の節へ戻れます。</p>
 <div class="daily-nav">
 <button class="btn small" id="daily-prev" type="button">← 前の日</button>
 <input type="date" id="daily-date" aria-label="日付を選ぶ" />
@@ -423,6 +425,7 @@ html{ scroll-behavior:auto;}
 <span class="site">学習進度表 <span class="arr">→</span></span>
 <p>文法・読解・AFN・マイテーマ英会話の進み具合を一覧で確認できます。</p>
 </a>
+<a class="ext-link" href="pronunciation.html"> <span class="site">発音一覧 <span class="arr">→</span></span> <p>弱形・シュワー・連結など22現象を、学術用語と簡単な解説、例とレッスンへのリンク付きで一覧できます。チェック欄とA4印刷もできます。</p> </a>
 </div>
 </section>
 
@@ -515,7 +518,7 @@ var UNITS = [
 UNITS.forEach(function(u, i){ if(!u.id) u.id = "u" + (i + 1); u.order = i + 1;});
 
 /* ================= 世界と繋がろう：日替わりレッスンのデータ =================
-   AFN/VOA Listening Lab 全50回（学習記録ページのデータと同一）。
+   AFN/VOA Listening Lab 全51回（学習記録ページのデータと同一）。
    日付 → レッスン の対応は DAILY_BASE（第1回の公開日）からの日数で固定され、
    過去の日付を開いても、その日のレッスンは常に同じになります。 */
 var DAILY_LESSONS = [
@@ -569,6 +572,7 @@ var DAILY_LESSONS = [
   { no:48, t:"Holiday Brunch at Yokota（AFN Tokyo）", en:"Yokota E-Club Holiday Brunch", note:"https://note.com/edomurasakihiro/n/n5d695a9f23ae", drive:"14DR678fUW6GgJBsSHBkoUQU2ZWaj5ykN", url:"https://drive.google.com/file/d/14DR678fUW6GgJBsSHBkoUQU2ZWaj5ykN/view?usp=sharing", level:"中学2〜3年程度", pron:"連結＋弱形（and under → アンダンダー）"},
 { no:49, t:"Kanto Kickstart Samurai Challenge（AFN Tokyo）", en:"Kanto Kickstart - Yokota Commander Segment", note:"https://note.com/edomurasakihiro/n/nd1be0e0c3259", drive:"1DJZh2DzhfrFjUfEpggXDR_E7_LkBRTBh", url:"https://drive.google.com/file/d/1DJZh2DzhfrFjUfEpggXDR_E7_LkBRTBh/view?usp=sharing", level:"中学3年〜高校生程度", pron:"連結（joined in／I appreciate it は軽くつながる）"},
 { no:50, t:"Santa Photos at Yokota USO（AFN Tokyo）", en:"Yokota USO Holiday Event", note:"https://note.com/edomurasakihiro/n/nc9845521f1bd", drive:"1It7WWZN4SHlePpIShIiXIQp8vrsGRDp3", url:"https://drive.google.com/file/d/1It7WWZN4SHlePpIShIiXIQp8vrsGRDp3/view?usp=sharing", level:"中学2〜3年程度", pron:"連結（come on over → カモノーバー）・弱形表記"},
+{ no:51, t:"Pay Yourself First（AFN Tokyo）", en:"Navy Federal Budgeting - Kanto Connection", note:"https://note.com/edomurasakihiro/n/n95beba7b5f33", drive:"1yOKJSvCaxsatIVbJbwlFyqhkNvdKyWbH", url:"https://drive.google.com/file/d/1yOKJSvCaxsatIVbJbwlFyqhkNvdKyWbH/view?usp=sharing", level:"中学3年〜高校生程度", pron:"シュワー（about → ァバウト）・弱形メモ"},
 ];
 var DAILY_BASE = Date.UTC(2026, 9, 31); /* 第1回の公開日 2026-10-31 */
 var AFN_RECORD_URL = "https://muse.ai/s/afn-listening-lab-xue-xi-ji-lu-pu6xqxrwxjxgxolxn/G-6sjBRuCKMTkcstUZPuD01b4GExaVvyMonRMaBQZiA";
