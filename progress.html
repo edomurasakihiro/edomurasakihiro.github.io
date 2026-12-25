@@ -152,7 +152,7 @@ function render(){
   });
   var at=document.getElementById("afnTable");
   at.querySelectorAll("tr.row").forEach(function(r){r.remove();});
-  AFN.forEach(function(u){
+  AFN.slice().reverse().forEach(function(u){ /* 最新レッスンから表示（記録キーはAFN番号のまま） */
     var e=d[u[0]]||{};
     var tr=document.createElement("tr");tr.className="row";
     tr.innerHTML="<td class='unit'>"+u[0]+" "+u[1]+"</td>"
