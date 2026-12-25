@@ -12,12 +12,12 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
-<meta name="description" content="英語ラボ学習HPは、中学1年から高校・発展まで、英語の単元を学習順に学べる江戸紫浩の学習ページです。文法ラボ・読解ラボの教材と、AFN Listening Labの日替わりレッスンを、学習記録とAIアドバイスで続けられます。" />
-<meta property="og:title" content="英語ラボ学習HP｜中学英語・高校英語・英文法・リスニングの無料教材（江戸紫浩）" />
-<meta property="og:description" content="英語ラボ学習HPは、中学1年から高校・発展まで、英語の単元を学習順に学べる江戸紫浩の学習ページです。文法ラボ・読解ラボの教材と、AFN Listening Labの日替わりレッスンを、学習記録とAIアドバイスで続けられます。" />
+<meta name="description" content="豆ちゃん英語ラボは、中学1年から高校・発展まで、英語の単元を学習順に学べる江戸紫浩の学習ページです。文法ラボ・読解ラボの教材と、AFN Listening Labの日替わりレッスンを、学習記録とAIアドバイスで続けられます。" />
+<meta property="og:title" content="豆ちゃん英語ラボ｜中学英語・高校英語・英文法・リスニングの無料教材（江戸紫浩）" />
+<meta property="og:description" content="豆ちゃん英語ラボは、中学1年から高校・発展まで、英語の単元を学習順に学べる江戸紫浩の学習ページです。文法ラボ・読解ラボの教材と、AFN Listening Labの日替わりレッスンを、学習記録とAIアドバイスで続けられます。" />
 <meta property="og:type" content="website" />
 <link rel="icon" href="data:," />
-<title>英語ラボ学習HP｜中学英語・高校英語・英文法・リスニングの無料教材（江戸紫浩）</title>
+<title>豆ちゃん英語ラボ｜中学英語・高校英語・英文法・リスニングの無料教材（江戸紫浩）</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@700;900&display=swap" rel="stylesheet" />
@@ -78,7 +78,8 @@ font-family:"Noto Serif JP",serif; font-weight:900;
 font-size:clamp(30px,6vw,44px); margin:0 0 6px; letter-spacing:.02em;
 }
 .hero h1 .en{ color:var(--brand);}
-.hero p.lead{ margin:0; color:var(--muted); max-width:44em; font-size:15.5px;}
+.hero p.subtitle{font-size:1.05rem;font-weight:600;margin:.2em 0 .6em;}
+.lead{ margin:0; color:var(--muted); max-width:44em; font-size:15.5px;}
 .hero p.lead strong{ color:var(--ink);}
 
 /* ---------- chrome notice ---------- */
@@ -294,7 +295,8 @@ html{ scroll-behavior:auto;}
 <body>
 <div class="wrap">
 <header class="hero">
-<h1>英語ラボ <span class="en">Learning Lab</span></h1>
+<h1>豆ちゃん英語ラボ <span class="en">Mame-chan English Lab</span></h1>
+<p class="subtitle">文法・リスニング・英会話を、ゼロから</p>
 <p class="lead">学年別に、学習順に並んだ単元を上から順に進めるページです。<strong>単元のタイトル</strong>か<strong>「教材を開く」</strong>をタップすると、その単元の教材ページが開きます（「教材は準備中」の単元は、教材ができ次第リンクが付きます）。学習したら<strong>「学習した」</strong>を押してください。1回目は ☑、2回目は ☑☑、3回目は ☑☑☑ と、復習した回数がそのまま残ります。理解度も一緒に記録すると、<strong>全学年を通したアドバイス</strong>が受けられます。</p>
 </header>
 
@@ -342,7 +344,7 @@ html{ scroll-behavior:auto;}
 </section>
 
 <section class="grade" id="elementary">
-<div class="grade-head"><h2>🐶 豆ちゃん英語ラボ（小学校）</h2></div>
+<div class="grade-head"><h2>🐶 小学校</h2></div>
 <p class="grade-desc">小学生のための英語。豆ちゃん・むらちゃん・しおりの3人と、聞いて、声に出して、写して、調べてみよう。詰め込みではなく、興味から。</p>
 <article class="unit">
 <div class="no" aria-hidden="true">1</div>
@@ -1012,7 +1014,7 @@ function latestAdviceText(){
 if(!state.advice.length) return null;
 var a = state.advice[state.advice.length - 1];
 function lines(title, arr){ return "\n" + arr.map(function(x){ return "・" + x;}).join("\n");}
-return "英語ラボ アドバイス #" + state.advice.length + "（" + a.date + "）\n\n" +
+return "豆ちゃん英語ラボ アドバイス #" + state.advice.length + "（" + a.date + "）\n\n" +
 lines("学習内容", a.data.content) + "\n\n" + lines("理解度", a.data.under) + "\n\n" +
 lines("弱点", a.data.weak) + "\n\n" + lines("進歩した点", a.data.prog) + "\n\n" +
 lines("次の一歩", a.data.next);
@@ -1035,7 +1037,7 @@ document.body.removeChild(ta);
 
 el("btn-download").addEventListener("click", function(){
 var lines = [];
-lines.push("英語ラボ 学習記録（" + todayStr() + "）");
+lines.push("豆ちゃん英語ラボ 学習記録（" + todayStr() + "）");
 lines.push("学習済み単元：" + learnedUnits().length + " ／ 総学習回数：" + totalCount() + "回 ／ 平均理解度：" + underLabel(underAvg()));
 lines.push("");
 GRADES.forEach(function(g){
