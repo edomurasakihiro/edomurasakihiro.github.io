@@ -330,8 +330,8 @@ html{ scroll-behavior:auto;}
 
 <section class="daily" id="daily">
 <div class="daily-box">
-<h2>世界と繋がろう ― 今日のAFN/VOAレッスン</h2>
-<p class="daily-intro">AFN/VOA Listening Lab のレッスンが、<strong>日付ごとに1つずつ</strong>決まっています。開いたその日のレッスンが表示されるので、毎日ちがう英語に出会えます。過去の日付にもさかのぼって、その日のレッスンを見直せます。聞き終わったら、その日の分を「学習した」と記録してください。</p>
+<h2>世界と繋がろう ― 今日のAFNレッスン</h2>
+<p class="daily-intro">AFN Listening Lab のレッスンが、<strong>日付ごとに1つずつ</strong>決まっています。開いたその日のレッスンが表示されるので、毎日ちがう英語に出会えます。過去の日付にもさかのぼって、その日のレッスンを見直せます。聞き終わったら、その日の分を「学習した」と記録してください。</p>
 <p class="daily-intro">聞き取りにくい音の仕組みは、<a href="pronunciation.html">発音一覧（弱形・連結・フラップなど22現象）</a>で、例とレッスンへのリンク付きで確認できます。各レッスンの発音ポイントからも、該当する現象の節へ戻れます。</p>
 <div class="daily-nav">
 <button class="btn small" id="daily-prev" type="button">← 前の日</button>
@@ -521,7 +521,7 @@ var UNITS = [
 UNITS.forEach(function(u, i){ if(!u.id) u.id = "u" + (i + 1); u.order = i + 1;});
 
 /* ================= 世界と繋がろう：日替わりレッスンのデータ =================
-   AFN/VOA Listening Lab 全58回（学習記録ページのデータと同一）。
+   AFN Listening Lab 全58回（学習記録ページのデータと同一）。
    日付 → レッスン の対応は DAILY_BASE（第1回の公開日）からの日数で固定され、
    過去の日付を開いても、その日のレッスンは常に同じになります。 */
 var DAILY_LESSONS = [
@@ -818,7 +818,7 @@ var learnBtn = isFuture
 el("daily-body").innerHTML =
 '<div class="daily-card">' +
 '<div class="d-date">' + dateLabelJP(dailyView) + (isToday? " ― 今日のレッスン": "") + (done? '<span class="d-done">☑ 学習済み</span>': "") + '</div>' +
-'<div class="d-no">AFN/VOA Listening Lab 第' + L.no + '回 ／ 全' + DAILY_LESSONS.length + '回から日替わり</div>' +
+'<div class="d-no">AFN Listening Lab 第' + L.no + '回 ／ 全' + DAILY_LESSONS.length + '回から日替わり</div>' +
 '<h3>' + L.t + '</h3>' +
 (L.en && L.en !== L.t? '<div class="d-en">' + L.en + '</div>': "") +
 (meta.length? '<div class="d-meta">' + meta.join(" ／ ") + '</div>': "") +
