@@ -531,7 +531,7 @@ var UNITS = [
 UNITS.forEach(function(u, i){ if(!u.id) u.id = "u" + (i + 1); u.order = i + 1;});
 
 /* ================= 世界と繋がろう：日替わりレッスンのデータ =================
-   AFN Listening Lab 公開済み全60本（Lesson 59まで＋Lesson 61。Lesson 60は未公開。学習記録ページのデータと同一）。
+   AFN Listening Lab 公開済み全61本（Lesson 61まで。学習記録ページのデータと同一）。
    日付 → レッスン の対応は DAILY_BASE（第1回の公開日）からの日数で固定され、
    過去の日付を開いても、その日のレッスンは常に同じになります。 */
 var DAILY_LESSONS = [
@@ -594,6 +594,7 @@ var DAILY_LESSONS = [
 { no:57, t:"Matcha-Making Experience（AFN Iwakuni）", en:"Matcha-Making Experience", note:"https://note.com/edomurasakihiro/n/n8c4869622ff2", drive:"1B_MukL50Bmu6v7J1x3BFAJc9rVqQ2ddK", url:"https://drive.google.com/file/d/1B_MukL50Bmu6v7J1x3BFAJc9rVqQ2ddK/view?usp=sharing", level:"中学3年程度", pron:"oftenの二つの形（often → オーフン）"},
 { no:58, t:"Flu Shots at Atsugi（AFN Tokyo）", en:"2026 Atsugi Flu Shot Radio Product", note:"https://note.com/edomurasakihiro/n/n9f7816c8a676", drive:"1-fF-QkKjyWwEj2R61j_p7DBMjI8sJpx8", url:"https://drive.google.com/file/d/1-fF-QkKjyWwEj2R61j_p7DBMjI8sJpx8/view?usp=sharing", level:"中学2〜3年程度", pron:"連結（kicked off → キックドフ）"},
 { no:59, t:"Comedy Night at Yokosuka（AFN Tokyo）", en:"Comedy Night", note:"https://note.com/edomurasakihiro/n/nf9efc821f1c4", drive:"1GlGdfTAn8BcANagrgpmZBcRGkkwWdKMy", url:"https://drive.google.com/file/d/1GlGdfTAn8BcANagrgpmZBcRGkkwWdKMy/view?usp=sharing", level:"中学2〜3年程度", pron:"弱形（and → アン（ド）・for → フ）"},
+{ no:60, t:"Seasonal Sewing at Atsugi（AFN Tokyo）", en:"Seasonal Sewing", note:"https://note.com/edomurasakihiro/n/n4dcb21c34945", drive:"1iXBkZOwBXVNMYctI8c2DCKqaRzkK-x8L", url:"https://drive.google.com/file/d/1iXBkZOwBXVNMYctI8c2DCKqaRzkK-x8L/view?usp=sharing", level:"中学2〜3年程度", pron:"フラップ（Get into → ゲリントゥ）"},
 { no:61, t:"Ice on the Road（AFN Kunsan）", en:"Ice on the Road", note:"https://note.com/edomurasakihiro/n/n4f8def9b97ca", drive:"1gx1nT0OQoZyPsKqv8o-h6kRLNJ-3E-OW", url:"https://drive.google.com/file/d/1gx1nT0OQoZyPsKqv8o-h6kRLNJ-3E-OW/view?usp=sharing", level:"中学2〜3年程度", pron:"短縮・弱形（it's going to be → （イ）ツカナビィ、you → ュ）"},
 ];
 var DAILY_BASE = Date.UTC(2026, 9, 31); /* 第1回の公開日 2026-10-31 */
